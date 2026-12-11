@@ -28,7 +28,17 @@ The completed GSPO run improved overall but had a **23.4375 percentage-point mid
 
 ## Research question and the post-midterm change
 
-We ask whether ARLArena's reported stability differences between tolerant and sequence-level clipping can be observed in ALFWorld, first in a 4B setting and then in a smaller-model setting. The original hypothesis is a question to test, not an outcome we require the runs to produce.
+Our research has two stages: **check whether the larger-model clipping behavior matches the paper, then identify tasks suited to a smaller model and test whether clipping helps—and which clipping designs help most.** The reported stability pattern is a hypothesis to test, not an outcome we require the runs to produce.
+
+The reasoning behind this direction is:
+
+1. **Establish a larger-model reference.** Complete the 4B CISPO/GSPO comparison and examine whether its learning and stability patterns agree with ARLArena. One completed GSPO run cannot establish that comparison.
+2. **Explain the limited performance benefit seen in the small-model pilot.** On GSM8K, wide token clipping rarely activated, while narrow sequence clipping activated substantially but showed no accuracy advantage. This is not evidence that clipping has no effect, and there was no no-clipping control.
+3. **Test the task-fit hypothesis.** The earlier task or update regime may not have exposed a stability benefit. Calling the task “too easy” is a working hypothesis: roughly 37%–40% accuracy is not a solved-task ceiling, and LoRA, learning rate and update frequency may also matter.
+4. **Address the opposite difficulty in multi-turn ALFWorld.** Small CISPO now has very low success and repeated-action degeneration. The task may exceed the current model's usable capability, but sparse rewards, initialization and action-order effects also need investigation.
+5. **Find a learnable task with headroom, then compare clipping.** Calibrate tasks on separate data for sufficient success signals and short-run learning before choosing the evaluation setting. Then use matched with/without-clipping ablations and comparisons of clipping granularity or strength to measure success, efficiency and stability. Do not choose tasks according to which method wins.
+
+This task-selection stage is planned, not completed. Changing from GSM8K/LoRA to ALFWorld/full-parameter training changed more than task difficulty, so the two historical experiments do not by themselves identify its causal effect. See the [research rationale and task-calibration plan](course_project_grpo_clipping/docs/post_midterm_plan.md).
 
 The midterm pilot compared wider token-level PPO-style clipping with sequence-level clipping on GSM8K. Its `token_wide` configuration is **not official CISPO**. After the midterm, the main experiment moved to **official CISPO versus GSPO on multi-turn ALFWorld**, with full-parameter training and extra sequence masking disabled in all four runs.
 
@@ -49,7 +59,8 @@ Two limits are central to interpretation:
 1. Refresh the existing jobs and prioritize **4B CISPO 26185013** without duplicating or unnecessarily replacing its queued request. It can start before the small run finishes; freeing an L40S does not free an H200.
 2. Collect the small-CISPO final state, scheduled final evaluation and checkpoints when available. Its old completion estimate is not a completion result.
 3. After the 4B priority work, repair the small-GSPO probe with a short temporary path and validate the real 256-actor startup gate before training.
-4. Complete paired comparisons, run targeted behavior diagnostics and plan independent seeds. Treat reward, initialization and masking interventions as separate experiments.
+4. Calibrate tasks to the small model's ability: enough repeatable success signals to learn, with room to improve. Candidate tasks and difficulty levels have not yet been selected.
+5. Complete the existing paired comparisons and run matched with/without-clipping and clipping-design experiments on the selected tasks, with independent seeds. Keep behavior diagnostics and reward, initialization or masking interventions separately identified.
 
 The detached cluster watch records status only. It does not automatically repair jobs, change requests, resubmit experiments or notify the team. Detailed completion criteria are in the [current plan](course_project_grpo_clipping/docs/post_midterm_plan.md).
 

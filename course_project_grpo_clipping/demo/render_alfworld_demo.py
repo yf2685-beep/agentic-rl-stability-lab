@@ -147,7 +147,7 @@ def draw_frame(index, episode, font_path=None):
     done = 4 if complete else max(0, stage) + (1 if stage >= 0 and action_t >= 1 else 0)
 
     # Project header and persistent attribution.
-    d.text((28, 25), 'Agent RL Stability Lab', font=f(34, True), fill=WHITE)
+    d.text((28, 25), 'Agentic RL Stability Lab', font=f(34, True), fill=WHITE)
     d.text((30, 69), 'ALFWORLD  /  OBSERVE  >  ACT  >  COMPLETE THE GOAL', font=f(14), fill=TEAL)
     d.rounded_rectangle((970, 29, 1172, 64), radius=9, fill=LINE)
     d.text((988, 39), 'RECORDED TASK REPLAY', font=f(13, True), fill=GOLD)

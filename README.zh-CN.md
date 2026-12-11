@@ -1,4 +1,4 @@
-# Agent RL Stability Lab
+# Agentic RL Stability Lab
 
 **Clipping 什么时候能帮助小模型更好、更稳定地学习？**
 

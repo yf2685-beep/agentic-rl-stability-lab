@@ -1,4 +1,4 @@
-# Agent RL Stability Lab
+# Agentic RL Stability Lab
 
 **When does clipping help small-model reinforcement learning?**
 

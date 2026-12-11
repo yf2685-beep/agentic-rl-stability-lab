@@ -1,8 +1,10 @@
-# GRPO Clipping Study (NLP course project, Team 4)
+# GSM8K Clipping Pilot (NLP course project, Team 4)
+
+> **Post-midterm update — 2026-12-11:** This page documents the historical TRL/LoRA GSM8K pilot. The current main study is **4B / 0.5B × official CISPO / GSPO on ALFWorld**, using full-parameter training. Read [current progress](docs/current_progress.md), [the post-midterm plan](docs/post_midterm_plan.md), [the team handoff](../agent.md), and [the public ALFWorld results](post_midterm/README.md). The four pilot variants below are not the four current ALFWorld jobs.
 
 Testing ARLArena's Finding 1 at small scale: **which makes GRPO training more stable, tolerant token-level clipping or sequence-level clipping?**
 
-> This folder is our own implementation. It is built on Hugging Face TRL, runs on a single GPU, and does **not** depend on the rest of this repository (ARLArena's original code is built on verl and targets 8-GPU training with 4B models). ARLArena's loss implementations in `verl/trainer/ppo/core_algos.py` (GSPO around line 1015, SAPO around line 1448) serve as a reference.
+> The GSM8K pilot scripts in this folder use Hugging Face TRL and run on one GPU without depending on ARLArena's training stack. The later ALFWorld study uses the official verl-based implementations and separately audited runtime adapters; its public result summaries are in `post_midterm/`; raw cluster records remain local.
 
 ## Research question and hypothesis
 
@@ -81,7 +83,7 @@ python plot_pilot.py runs_v2/*
 | v1 | 4 runs × 150 steps, `<think>/<answer>` format with partial format reward | **Reward hacking**: the model only emitted `<answer>number</answer>`; answer length fell from about 55 to 10 tokens and accuracy from about 10% to 1% |
 | **v2** | 4 runs × 300 steps, `\boxed{}` answer format | Training behaves normally; results below |
 
-### v2 results (single seed)
+### v2 results (single seed; per-answer accuracy, not pass@8)
 
 | Run | Train accuracy (first 30 steps → last 30 steps) | Held-out accuracy (step 50 → step 300) | Fraction clipped | Final KL |
 |---|---|---|---|---|
@@ -94,9 +96,9 @@ python plot_pilot.py runs_v2/*
 
 **Current conclusions**
 - The pipeline is feasible: each run takes about 1.1–1.4 hours on one L40S.
-- **Neither variant collapsed**, and the held-out accuracy gap (about 3 points) is within noise (the standard error on 200 problems is about ±3.4 points). The hypothesis is neither supported nor refuted yet.
+- **Neither main variant showed the expected collapse.** A single training seed does not establish a statistically reliable winner; eight sampled answers per question and evaluations from the same run are not independent training repeats.
 - Clipping almost never fires in the tolerant variant (0.02%): with only 2 updates per batch and lr 1e-5, the policy changes very little per step (KL ≈ 0.003), so the wider bound is never reached.
-- About 33% of tokens are clipped in the sequence-level variant, which also has the lowest KL and the most conservative updates.
+- The narrow sequence-level variant has an effective clipping fraction of about 33.26% and the lowest reference KL. Token and sequence clipping fractions use different counting units and should not be interpreted as a common update-magnitude scale.
 - Train-accuracy curves of all four runs move together because they share the same seed and therefore see the same problems at each step.
 
 **Known limitations**
@@ -105,12 +107,11 @@ python plot_pilot.py runs_v2/*
 - 300 steps cover only about 8% of the training set.
 - "Tolerant" here means a wider ε upper bound (as in the proposal); in ARLArena, tolerant clipping refers to CISPO/SAPO, which keep gradients of out-of-bounds tokens.
 
-## Next steps
+## Current next steps
 
-1. **Stress test**: increase off-policyness (`num_iterations` 4 / 8, or lr 5e-5) and check whether the tolerant variant starts to collapse.
-2. In a setting where clipping actually binds, run 3 seeds per variant and report mean ± std.
-3. Log the fraction of negative-advantage, low-ratio tokens to test the collapse mechanism proposed in the paper.
-4. Add CISPO/SAPO-style tolerant variants, based on the official implementations in this repository.
+Follow the [post-midterm plan](docs/post_midterm_plan.md): prioritize queued 4B CISPO, finish the current small-CISPO run, repair the small-GSPO startup probe, then complete paired analyses and independent training seeds.
+
+The earlier GSM8K stress-test ideas (more off-policy updates or a higher learning rate) remain optional experiments. They have not been completed merely because they appeared in the proposal, and the current ALFWorld methods must not be relabeled as the old `token_wide` / `seq_narrow` pilot.
 
 ## Notes
 

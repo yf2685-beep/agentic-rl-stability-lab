@@ -1,0 +1,74 @@
+{
+  "updated_on": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "last_confirmed_remote_status": "2026-12-11 16:49",
+  "scope": "Public aggregate results for the documentation update; raw logs, cluster snapshots and full run configurations are not published.",
+  "gspo_4b": {
+    "job_id": "25993297",
+    "status": "COMPLETED",
+    "iterations": 200,
+    "validation_observations": 40,
+    "final_validation": {
+      "step": 200,
+      "success_rate": 0.859375,
+      "successes": 110,
+      "tasks": 128
+    },
+    "best_validation": {
+      "step": 195,
+      "success_rate": 0.8671875,
+      "successes": 111,
+      "tasks": 128
+    },
+    "maximum_drawdown": {
+      "peak": {
+        "step": 95,
+        "success_rate": 0.6171875,
+        "successes": 79,
+        "tasks": 128
+      },
+      "trough": {
+        "step": 135,
+        "success_rate": 0.3828125,
+        "successes": 49,
+        "tasks": 128
+      },
+      "percentage_points": 23.4375,
+      "first_recovery_step": 145,
+      "peak_to_trough_iterations": 40
+    },
+    "independent_training_seeds": 1
+  },
+  "cispo_4b": {
+    "job_id": "26185013",
+    "status": "PENDING",
+    "start_estimate": null
+  },
+  "cispo_05b": {
+    "job_id": "26185015",
+    "status": "RUNNING",
+    "downloaded_log_as_of": "2026-12-11 16:17",
+    "latest_downloaded_iteration": 126,
+    "latest_validation_iteration": 125,
+    "latest_validation_successes": 0,
+    "validation_trajectories": 128,
+    "validation_125_actions": 6400,
+    "first_listed_actions": 6393,
+    "examine_actions": 6269,
+    "has_take_or_put": false,
+    "interpretation": "Observed early repeated-action degeneration; no unique causal attribution to CISPO."
+  },
+  "gspo_05b_retry3": {
+    "job_id": "26279971",
+    "status": "FAILED",
+    "training_started": false,
+    "reason": "Startup probe exceeded the Unix socket path-length limit."
+  },
+  "limitations": [
+    "Incomplete paired comparisons",
+    "One training seed per configuration",
+    "Official methods differ in policy-loss aggregation",
+    "Model family and initialization differ between scales",
+    "No claim of general stability superiority"
+  ]
+}

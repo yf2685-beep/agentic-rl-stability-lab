@@ -1,4 +1,7 @@
 > **Note**: this is the project's original planning document (September 2026, written before the proposal), kept here for reference. Parts of it are out of date:
+
+> **Historical proposal.** The current plan was updated on 2026-12-11 after the project moved from the GSM8K/LoRA pilot to official CISPO versus GSPO on ALFWorld. See [post-midterm plan](post_midterm_plan.md), [current progress](current_progress.md), and [team handoff](../../agent.md). Ideas described below are not automatically completed experiments or current priorities.
+
 > - The experiments actually run on the **NYU Torch cluster (one L40S)**, not Colab.
 > - The script sketch in Section 5 has been replaced by [`grpo_clipping_experiment.py`](../grpo_clipping_experiment.py).
 > - For current progress and results, see the [repository README](../../README.md); for experimental details, see [`course_project_grpo_clipping/README.md`](../README.md).

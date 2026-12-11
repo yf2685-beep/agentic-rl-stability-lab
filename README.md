@@ -1,121 +1,86 @@
 # GRPO Stability Lab
 
-**A controlled small-model study of reinforcement-learning post-training: clipping, reward design and reproducible evaluation.**
+**An NLP course project on clipping, reward design and stability in language-model reinforcement learning.**
 
-NYU NLP course project — Yuxuan Feng, Yixuan Ma and Lilei Wu. Built on the research questions in [ARLArena](https://github.com/WillDreamer/ARL-Arena), with our TRL/LoRA implementation in [course_project_grpo_clipping](course_project_grpo_clipping/).
+NYU NLP course project — Yuxuan Feng, Yixuan Ma and Lilei Wu. Built on [ARLArena](https://github.com/WillDreamer/ARL-Arena). Our work now includes the completed GSM8K/LoRA pilot and a post-midterm ALFWorld study of official CISPO and GSPO.
 
-## Portfolio overview
+## Current progress — December 11, 2026
 
-| Work | What it demonstrates |
-| --- | --- |
-| Four configurations of clipping granularity and width | Controlled ablation design and reasoning about optimizer behavior |
-| Qwen2.5-0.5B + LoRA on GSM8K | Implementing an economical LLM post-training pipeline |
-| Diagnosing a format-reward failure and moving to boxed answers | Reward debugging and recognizing reward hacking rather than trusting the scalar reward |
-| Slurm jobs, saved configurations and per-step logs | Reproducible GPU experimentation and operational debugging |
-| Comparing accuracy, KL, clipping and response length | Interpreting results with multiple diagnostics and stating limitations |
+**Status last verified at 16:49 Asia/Shanghai.** The downloaded small-CISPO log ends at 16:17, iteration 126. This repository update records the latest available evidence; it is not a live cluster query.
 
-The completed pilot contains **four 300-step runs with one seed**. Final held-out accuracy ranges from **36.9% to 39.7%**; neither main variant collapsed. These runs establish the pipeline and expose differences in clipping behavior, but do not establish a statistically reliable winner.
+| ALFWorld configuration | Current/latest job | Last verified state | Result or remaining work |
+| --- | --- | --- | --- |
+| 4B GSPO | **25993297** | **COMPLETED** | 200/200 iterations; final success **110/128 = 85.9375%** |
+| 4B CISPO | **26185013** | PENDING | Waiting for four H200s on one node; no reliable start estimate |
+| 0.5B CISPO | **26185015** | RUNNING | Saved log through 126/200; validation 125 is **0%**, with repeated-action degeneration |
+| 0.5B GSPO retry3 | **26279971** | FAILED before training | Startup probe exceeded the Unix socket path limit; another revision is required |
 
-![Training dynamics from the four completed pilot runs](course_project_grpo_clipping/results/v2/v2_dynamics.png)
+The completed GSPO run improved overall but had a **23.4375 percentage-point mid-training drawdown** before recovering. Small CISPO learned almost always to select the first listed legal action and repeatedly examine objects. These are observations from individual runs. **The method comparison is incomplete; we cannot conclude that GSPO is generally more stable than CISPO.**
 
-**Review in this order:** [experiment and results](course_project_grpo_clipping/README.md), [training code](course_project_grpo_clipping/grpo_clipping_experiment.py), [run configurations and logs](course_project_grpo_clipping/results/v2/), and [original research plan](course_project_grpo_clipping/docs/project_planning.md). Training requires a suitable GPU; reviewing the saved evidence does not.
+**Team handoff and next steps:**
 
-The sections below preserve the research background, detailed findings, next steps and upstream attribution.
+- [Current progress / 当前进度](course_project_grpo_clipping/docs/current_progress.md) — four-run status, results, failures and limitations.
+- [Post-midterm plan / 期中后规划](course_project_grpo_clipping/docs/post_midterm_plan.md) — priorities, milestones and analysis criteria.
+- [agent.md / 完整交接记录](agent.md) — research discussions, parameters, job history, diagnostics and operational context.
+- [ALFWorld public results](course_project_grpo_clipping/post_midterm/README.md) — validation figures, a 40-point CSV and aggregate result summaries; raw cluster records remain local.
 
-## Research context: Does stable agentic RL scale down?
+![Completed 4B GSPO validation curve and drawdown](course_project_grpo_clipping/post_midterm/gspo_validation_curve.png)
 
-**NYU NLP course project · Team 4 (Yuxuan Feng, Yixuan Ma, Lilei Wu)**
+## Research question and the post-midterm change
 
-We test ARLArena's finding on importance-sampling clipping at small scale: **which makes RL training more stable, tolerant token-level clipping or sequence-level clipping?**
+We ask whether ARLArena's reported stability differences between tolerant and sequence-level clipping can be observed in ALFWorld, first in a 4B setting and then in a smaller-model setting. The original hypothesis is a question to test, not an outcome we require the runs to produce.
 
-> This repository started from [ARLArena](https://github.com/WillDreamer/ARL-Arena) (Wang et al., ICML 2026). All of our code is in [`course_project_grpo_clipping/`](course_project_grpo_clipping/), whose README documents the full experimental setup and how to run it. Our original paper analysis and project plan are in [`docs/project_planning.md`](course_project_grpo_clipping/docs/project_planning.md). The rest of the repository is ARLArena's original code, unmodified; see the [upstream repository](https://github.com/WillDreamer/ARL-Arena) for its own documentation. The `reference` branch is a snapshot of the upstream code.
+The midterm pilot compared wider token-level PPO-style clipping with sequence-level clipping on GSM8K. Its `token_wide` configuration is **not official CISPO**. After the midterm, the main experiment moved to **official CISPO versus GSPO on multi-turn ALFWorld**, with full-parameter training and extra sequence masking disabled in all four runs.
 
----
+| Setting | Initial model | Training and evaluation |
+| --- | --- | --- |
+| 4B | `UCLA-SCAI/Qwen3-4B-rft-alfworld` | 4 H200s; ALFWorld train / valid_seen |
+| 0.5B | `Qwen/Qwen2.5-0.5B-Instruct` | Current retries use one L40S; same environment splits |
 
-## 1. What this project does
+Each configuration has a 200-iteration rollout/update budget, 128 training trajectories per iteration, 128 validation trajectories, a 50-turn environment limit, learning rate 1e-6 and KL coefficient 0.01. Validation runs every five iterations; checkpoints are saved every ten. These are **rollout/update iterations, not 200 optimizer steps**. Full settings and pinned revisions are in [agent.md](agent.md).
 
-### Background
+Two limits are central to interpretation:
 
-When large language models are trained with reinforcement learning (RL) for reasoning or agentic tasks, training often **collapses**: accuracy rises, then drops sharply, while KL divergence and gradient norms explode. ARLArena decomposes policy-gradient methods into four design dimensions and studies each one in isolation. It finds that **importance-sampling (IS) clipping is the dimension that matters most for stability** (Finding 1):
+1. Official GSPO uses `seq-mean-token-mean` policy-loss aggregation while CISPO uses `token-mean`. This compares the complete official methods, not clipping alone.
+2. The 4B and 0.5B settings differ in model family and task-specific initialization, as well as size and execution settings. They do not isolate a causal parameter-count effect. Each has only one training seed so far.
 
-> tolerant clipping yields fast early gains but causes training collapse, whereas sequence-level clipping ensures stable improvement.
+## Immediate priorities
 
-This result was obtained with 4B–8B models on H200/B200 GPUs, a scale most students and small labs cannot reproduce.
+1. Refresh the existing jobs and prioritize **4B CISPO 26185013** without duplicating or unnecessarily replacing its queued request. It can start before the small run finishes; freeing an L40S does not free an H200.
+2. Collect the small-CISPO final state, scheduled final evaluation and checkpoints when available. Its old completion estimate is not a completion result.
+3. After the 4B priority work, repair the small-GSPO probe with a short temporary path and validate the real 256-actor startup gate before training.
+4. Complete paired comparisons, run targeted behavior diagnostics and plan independent seeds. Treat reward, initialization and masking interventions as separate experiments.
 
-### Research question
+The detached cluster watch records status only. It does not automatically repair jobs, change requests, resubmit experiments or notify the team. Detailed completion criteria are in the [current plan](course_project_grpo_clipping/docs/post_midterm_plan.md).
 
-Does ARLArena's Finding 1 still hold for a **0.5B model trained with LoRA on a single GPU**?
+## Completed midterm work: GSM8K clipping pilot
 
-### Comparison and hypothesis
+The original pilot used **Qwen2.5-0.5B + LoRA**, one seed, four clipping configurations and **300 optimizer steps per run**. An earlier format-reward failure was diagnosed and the v2 pilot switched to boxed answers.
 
-| | (a) Tolerant token-level clipping | (b) Sequence-level clipping (GSPO) |
-|---|---|---|
-| How it works | One ratio per token; wide upper clip bound (ε_high = 0.6) | One ratio per answer (geometric mean), clipped once |
-| Prediction | Faster early gains, then collapse | Stable improvement |
+| GSM8K v2 configuration | Final per-answer accuracy | Mean effective clipping fraction |
+| --- | ---: | ---: |
+| token_narrow | 39.6875% | 0.0619% |
+| token_wide | 39.0625% | 0.0232% |
+| seq_narrow | 36.8750% | 33.2604% |
+| seq_wide | 38.4375% | 0.9375% |
 
-**Hypothesis**: tolerant clipping will produce faster early improvement followed by collapse, while sequence-level clipping will be more stable.
+Evaluation sampled eight answers for each of 200 questions; these accuracies are **not pass@8**. Token and sequence clipping fractions have different counting units. The expected wide-clipping collapse was not observed. Narrow sequence clipping was active and associated with lower reference KL, but did not show an accuracy advantage. There is no multi-seed winner or no-clipping control.
 
-### Method and evaluation
+![Training dynamics from the four completed GSM8K pilot runs](course_project_grpo_clipping/results/v2/v2_dynamics.png)
 
-- **Method**: train Qwen2.5-0.5B-Instruct + LoRA on GSM8K with Hugging Face TRL's GRPOTrainer. The two variants differ **only in the clipping rule**; everything else is held fixed.
-- **Evaluation**: held-out accuracy over training steps, plus stability signals: KL divergence, gradient norm, fraction of clipped tokens, and format validity. A run counts as "collapsed" if accuracy drops substantially from its peak together with a spike in KL or gradient norm.
+See the [pilot setup and reproduction instructions](course_project_grpo_clipping/README.md), [training code](course_project_grpo_clipping/grpo_clipping_experiment.py), [saved configurations and logs](course_project_grpo_clipping/results/v2/), and [original historical plan](course_project_grpo_clipping/docs/project_planning.md). The earlier stress-test, 1.5B and additional-benchmark ideas remain optional; the current priority is the ALFWorld comparison.
 
----
+## Repository layout and evidence scope
 
-## 2. What has been done
+- `agent.md`: current team handoff, with explicit observation timestamps and research limits.
+- `course_project_grpo_clipping/docs/`: current progress and post-midterm plan, alongside the historical proposal.
+- `course_project_grpo_clipping/post_midterm/`: public ALFWorld figures and aggregate results. Raw logs, cluster/configuration snapshots, checkpoints and individual trajectories remain in the local/cluster archive.
+- `course_project_grpo_clipping/`: original TRL/LoRA pilot scripts and GSM8K results.
+- Other directories: inherited ARLArena implementation and documentation.
 
-| Status | Item |
-|---|---|
-| ✅ | **Training pipeline**: TRL GRPOTrainer + LoRA, with switchable clipping granularity (token / sequence) and width (ε) |
-| ✅ | **NYU Torch cluster setup**: Python environment with pinned dependencies, model and data pre-downloaded, Slurm launcher |
-| ✅ | **Two smoke tests**: fixed environment issues; confirmed that `num_iterations = 2` is required, since otherwise the ratio is always 1 and clipping never fires |
-| ✅ | **v1 pilot (4 runs × 150 steps)**: found **reward hacking** — the model stopped reasoning and only emitted answer tags. Fixed by switching to Qwen's native `\boxed{}` answer format |
-| ✅ | **v2 pilot (4 runs × 300 steps, single seed)**: training behaves normally; results below |
-| ✅ | Code, configs and per-step logs uploaded to this repository |
-| ✅ | Midterm presentation |
+The cluster ALFWorld runs used official commit `a25a2a229c85431b421ac785fa5f375a99b2072a`, an audited validation-export patch and separate runtime adapters. The handoff documents those deviations; this documentation update does not claim that the repository root is a newly validated, turnkey reproduction environment. Reviewing the saved results does not require GPU access.
 
-### Main findings from the v2 pilot
-
-| | (a) Tolerant (`token_wide`) | (b) Sequence-level (`seq_narrow`) |
-|---|---|---|
-| Held-out accuracy (step 50 → step 300) | 35.9% → 39.1% | 33.1% → 36.9% |
-| Fraction of clipped tokens | 0.02% | 33.3% |
-| Final KL | 0.0032 | 0.0022 |
-| Collapsed? | No | No |
-
-- **The pipeline is feasible**: each run takes about 1.1–1.4 hours on a single L40S.
-- **Neither variant collapsed**, and the accuracy gap (about 3 points) is within noise. The hypothesis is **neither supported nor refuted** yet.
-- **Clipping almost never fires in the tolerant variant**: in the current setting the policy changes very little per step (KL ≈ 0.003), so the wider bound is never reached.
-- **To really test the hypothesis we need more off-policy updates**; this is the focus of the next step.
-
-See [`course_project_grpo_clipping/README.md`](course_project_grpo_clipping/README.md) for detailed results and training curves.
-
----
-
-## 3. What comes next
-
-| Priority | Task | Purpose |
-|---|---|---|
-| 1 | **Stress test**: raise `num_iterations` to 4 / 8, or the learning rate to 5e-5 | Find a setting where clipping actually binds, and see whether the tolerant variant starts to collapse |
-| 2 | **Multiple seeds**: 3 seeds per variant, report mean ± std | Separate real effects from noise (required by the proposal) |
-| 3 | **Diagnose the collapse mechanism**: fraction of out-of-bounds IS ratios split by advantage sign; try sequence masking | Test the paper's claim that collapse is driven by accumulating negative-advantage, low-ratio sequences |
-| 4 | **Add CISPO / SAPO-style tolerant variants**, based on the official implementations in `verl/trainer/ppo/core_algos.py` in this repository | ARLArena's "tolerant clipping" refers to CISPO/SAPO, which keep gradients of out-of-bounds tokens; our current variant only widens ε |
-| 5 | **Model scale**: repeat key experiments with Qwen2.5-1.5B | Check whether the effect strengthens with scale (robustness section of the proposal) |
-| 6 | *Stretch*: a tiny multi-turn Sokoban environment | Move from single-turn math to a genuinely multi-turn agentic setting |
-| 7 | Final report | Summarize all results |
-
-### Known limitations
-
-- Only one seed per variant so far.
-- About 15% of answers hit the 400-token limit and are truncated (same rate in both variants).
-- 300 steps cover only about 8% of the training set.
-- GSM8K is a single-turn task, not a multi-turn agentic setting.
-
----
-
-## Citation
-
-The original work this project reproduces and tests:
+## Citation and upstream attribution
 
 ```bibtex
 @article{wang2026arlarena,
@@ -126,4 +91,4 @@ The original work this project reproduces and tests:
 }
 ```
 
-ARLArena's code is distributed under its original [LICENSE](LICENSE).
+See the [paper](https://arxiv.org/abs/2602.21534) and [upstream repository](https://github.com/WillDreamer/ARL-Arena). ARLArena code retains its original [LICENSE](LICENSE); the `reference` branch preserves the upstream snapshot.

@@ -1,5 +1,9 @@
 # Final Project 实验与讨论交接记录
 
+[English overview](README.md) · [中文项目介绍](README.zh-CN.md) · [文档导航](course_project_grpo_clipping/docs/README.md)
+
+本文用于接手实验，保留参数、讨论背景、作业沿革和后续约束。首次了解项目可先读中英文首页；当前研究设计以期中后规划为准，运行状态需要按时间戳核对。
+
 > GitHub 同步版（2026-12-11）：快速阅读 [当前进度](course_project_grpo_clipping/docs/current_progress.md)、[期中后规划](course_project_grpo_clipping/docs/post_midterm_plan.md) 和 [公开结果附录](course_project_grpo_clipping/post_midterm/README.md)。本次公开同步文档、验证曲线及汇总指标；原始集群日志、内部配置和节点快照保留在本地／集群，文中相关来源以存档路径标注。
 
 整理日期：**2026-12-11，Asia/Shanghai（北京时间）**。用于向队友同步本轮 ARLArena 研究、实验设置、作业进展、故障处理、分析结论和后续安排。

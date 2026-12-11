@@ -1,5 +1,7 @@
 # 期中之后的研究规划
 
+[项目介绍](../../README.zh-CN.md) · [文档导航](README.md) · [已有结果](../post_midterm/README.md) · [运行进度](current_progress.md)
+
 更新日期：**2026-12-11，Asia/Shanghai**。此规划反映从期中 GSM8K pilot 到当前 ALFWorld 四组实验的实际转向。已完成内容与待执行内容分别列出；任务次序不代表集群能保证的开跑时间。
 
 配套文档：[当前进度](current_progress.md)、[完整交接 agent.md](../../agent.md)、[公开结果附录](../post_midterm/README.md)。原始 [project_planning.md](project_planning.md) 保留为历史提案，以本文作为当前执行顺序。

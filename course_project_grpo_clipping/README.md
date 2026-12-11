@@ -1,119 +1,33 @@
-# GSM8K Clipping Pilot (NLP course project, Team 4)
+# Project workspace
 
-> **Post-midterm update — 2026-12-11:** This page documents the historical TRL/LoRA GSM8K pilot. The current main study is **4B / 0.5B × official CISPO / GSPO on ALFWorld**, using full-parameter training. Read [current progress](docs/current_progress.md), [the post-midterm plan](docs/post_midterm_plan.md), [the team handoff](../agent.md), and [the public ALFWorld results](post_midterm/README.md). The four pilot variants below are not the four current ALFWorld jobs.
+[Overview](../README.md) · [中文介绍](../README.zh-CN.md) · [Documentation guide](docs/README.md)
 
-Testing ARLArena's Finding 1 at small scale: **which makes GRPO training more stable, tolerant token-level clipping or sequence-level clipping?**
+This directory contains our course-project implementation, results and research documents. The study has two experimental stages and one planned extension:
 
-> The GSM8K pilot scripts in this folder use Hugging Face TRL and run on one GPU without depending on ARLArena's training stack. The later ALFWorld study uses the official verl-based implementations and separately audited runtime adapters; its public result summaries are in `post_midterm/`; raw cluster records remain local.
+| Stage | Question | Where to look |
+| --- | --- | --- |
+| **GSM8K pilot — completed** | How do token/sequence clipping and clipping width behave in a small-model TRL/LoRA setting? | [Setup, results and reproduction](docs/gsm8k_pilot.md) |
+| **ALFWorld study — in progress** | Do official CISPO/GSPO show the reported stability patterns at 4B, and what happens in the 0.5B setting? | [Public results](post_midterm/README.md) · [Current progress](docs/current_progress.md) |
+| **Task calibration and clipping ablations — planned** | Which tasks are learnable for the small model, and when does clipping help? | [Research plan](docs/post_midterm_plan.md) |
 
-## Research question and hypothesis
+## Code and saved experiments
 
-- **Comparison** (as in the proposal): (a) tolerant token-level clipping (wide upper clip bound) vs. (b) sequence-level clipping (GSPO)
-- **Hypothesis**: tolerant clipping will produce faster early improvement followed by collapse, while sequence-level clipping will be more stable.
-- **Controlled design**: the variants differ only in the clipping rule; model, data, reward, batch size, learning rate, KL coefficient and random seed are identical.
+| File or directory | Role |
+| --- | --- |
+| [grpo_clipping_experiment.py](grpo_clipping_experiment.py) | GSM8K v2 training with TRL GRPOTrainer and LoRA; four clipping configurations. |
+| [plot_pilot.py](plot_pilot.py) | Plot the pilot's recorded training and evaluation metrics. |
+| [pilot.sbatch](pilot.sbatch) | Historical Torch submission script for the GSM8K pilot. |
+| [results/v2/](results/v2/) | Main pilot: four runs with configuration files, per-step logs and a comparison figure. |
+| [results/v1/](results/v1/) | Earlier reward-design failure, retained with its original results. |
+| [post_midterm/](post_midterm/) | Public ALFWorld validation data, figures and aggregate results. |
+| [docs/](docs/README.md) | Current research plan, progress, pilot guide and historical proposal. |
 
-## Layout
+## Use the material
 
-```
-course_project_grpo_clipping/
-├── grpo_clipping_experiment.py   # training script (TRL GRPOTrainer + LoRA)
-├── plot_pilot.py                 # plots training curves from the logs
-├── pilot.sbatch                  # Slurm launcher for NYU Torch
-├── docs/project_planning.md      # original paper analysis and project plan
-└── results/
-    ├── v2/   # main pilot: 4 runs × 300 steps (run_config.json, log_history.json per run) + v2_dynamics.png
-    └── v1/   # first pilot: flawed reward design (see below), kept as a negative example
-```
+**To reproduce the GSM8K pilot**, follow the [environment and commands](docs/gsm8k_pilot.md#reproducing-the-pilot). They use the scripts in this directory. The pilot's `token_wide` / `seq_narrow` comparison is distinct from official CISPO / GSPO.
 
-## Experimental setup
+**To review ALFWorld results**, start with the [results page](post_midterm/README.md). It explains the final score, mid-training drawdown and small-model behavior, with links to the public CSV and JSON. Full cluster launch/configuration archives and checkpoints are not part of this public result bundle.
 
-| Item | Setting |
-|---|---|
-| Model | `Qwen/Qwen2.5-0.5B-Instruct` + LoRA (rank 16, alpha 32, dropout 0.05, on q/k/v/o) |
-| Data | GSM8K (`openai/gsm8k`): 7,473 training problems (shuffled by seed); evaluation on the first 200 test problems |
-| Prompt | "Please reason step by step, and put your final answer within \boxed{}." |
-| Reward | 1 if the number in the last `\boxed{}` equals the reference answer; +0.1 if a parsable `\boxed{number}` is present |
-| GRPO | 4 questions per step × 8 answers per question (temperature 1.0, up to 400 tokens); advantages normalized within each group |
-| Off-policy | `num_iterations = 2`: each rollout batch is used for 2 updates (with TRL's default of 1, the ratio is always 1 and clipping has no effect) |
-| Optimization | AdamW, lr 1e-5 (linear decay), KL coefficient β = 0.04, gradient clipping 1.0, 300 steps, bf16 |
-| Evaluation | Every 50 steps on the 200 test problems; 8 sampled answers per problem, reporting mean accuracy (not greedy) |
-| Environment | NYU Torch, one L40S; torch 2.14.1, TRL 0.23.1, transformers 4.57.6, peft 0.21.2 |
+**To continue the research**, read the [current plan](docs/post_midterm_plan.md), then the [dated progress record](docs/current_progress.md) and [agent.md](../agent.md). The existing job IDs and operational constraints are kept in those records.
 
-### Clipping variants
-
-| Run | Meaning | Ratio granularity | ε_low / ε_high |
-|---|---|---|---|
-| **token_wide** | **(a) tolerant token-level** | token | 0.2 / 0.6 |
-| **seq_narrow** | **(b) sequence-level (GSPO)** | sequence | 3e-4 / 4e-4 |
-| token_narrow | extra: standard GRPO | token | 0.2 / 0.2 |
-| seq_wide | extra: tolerant sequence-level | sequence | 3e-3 / 1e-2 |
-
-Following the proposal, the main comparison is **token_wide vs. seq_narrow**; the other two runs are additional references.
-
-## How to run (NYU Torch)
-
-```bash
-# 1. Environment (use uv's managed Python: the system Python lacks Python.h, so Triton fails to compile)
-uv python install 3.12
-uv venv --python-preference only-managed -p 3.12 venv && source venv/bin/activate
-uv pip install "torch==2.14.1" --index-url https://download.pytorch.org/whl/cu130
-uv pip install "trl==0.23.1" "transformers==4.57.6" "peft==0.21.2" "datasets>=3.0" accelerate matplotlib
-
-# 2. Pre-download the model and data on the login node
-export HF_HOME=$SCRATCH/.huggingface
-python -c "from huggingface_hub import snapshot_download; from datasets import load_dataset; snapshot_download('Qwen/Qwen2.5-0.5B-Instruct'); load_dataset('openai/gsm8k','main')"
-
-# 3. Submit (first change --account in pilot.sbatch to your own)
-mkdir -p logs
-sbatch pilot.sbatch token_wide --output_root runs_v2
-sbatch pilot.sbatch seq_narrow --output_root runs_v2
-#    smoke test: sbatch --time=00:20:00 pilot.sbatch token_wide --max_steps 5 --eval_steps 5 --n_eval 16 --output_root smoke
-#    list all variants: python grpo_clipping_experiment.py --list
-
-# 4. Plot
-python plot_pilot.py runs_v2/*
-```
-
-## Progress
-
-| Round | What we ran | Outcome |
-|---|---|---|
-| Smoke test 1 | 5 steps | System Python lacked `Python.h`; switched to uv's managed Python |
-| Smoke test 2 | 5 steps | Pipeline runs at about 16 s/step; clipping fires |
-| v1 | 4 runs × 150 steps, `<think>/<answer>` format with partial format reward | **Reward hacking**: the model only emitted `<answer>number</answer>`; answer length fell from about 55 to 10 tokens and accuracy from about 10% to 1% |
-| **v2** | 4 runs × 300 steps, `\boxed{}` answer format | Training behaves normally; results below |
-
-### v2 results (single seed; per-answer accuracy, not pass@8)
-
-| Run | Train accuracy (first 30 steps → last 30 steps) | Held-out accuracy (step 50 → step 300) | Fraction clipped | Final KL |
-|---|---|---|---|---|
-| **token_wide** | 51.7% → 55.2% | 35.9% → 39.1% | 0.02% | 0.0032 |
-| **seq_narrow** | 48.1% → 55.8% | 33.1% → 36.9% | 33.3% | 0.0022 |
-| token_narrow | 50.6% → 58.8% | 36.6% → 39.7% | 0.06% | 0.0032 |
-| seq_wide | 48.8% → 56.7% | 34.2% → 38.4% | 0.94% | 0.0029 |
-
-![v2 training dynamics](results/v2/v2_dynamics.png)
-
-**Current conclusions**
-- The pipeline is feasible: each run takes about 1.1–1.4 hours on one L40S.
-- **Neither main variant showed the expected collapse.** A single training seed does not establish a statistically reliable winner; eight sampled answers per question and evaluations from the same run are not independent training repeats.
-- Clipping almost never fires in the tolerant variant (0.02%): with only 2 updates per batch and lr 1e-5, the policy changes very little per step (KL ≈ 0.003), so the wider bound is never reached.
-- The narrow sequence-level variant has an effective clipping fraction of about 33.26% and the lowest reference KL. Token and sequence clipping fractions use different counting units and should not be interpreted as a common update-magnitude scale.
-- Train-accuracy curves of all four runs move together because they share the same seed and therefore see the same problems at each step.
-
-**Known limitations**
-- Only one seed per run (seed 0); the proposal plans multiple seeds.
-- About 15% of answers hit the 400-token limit and are truncated (same rate in both variants).
-- 300 steps cover only about 8% of the training set.
-- "Tolerant" here means a wider ε upper bound (as in the proposal); in ARLArena, tolerant clipping refers to CISPO/SAPO, which keep gradients of out-of-bounds tokens.
-
-## Current next steps
-
-Follow the [post-midterm plan](docs/post_midterm_plan.md): prioritize queued 4B CISPO, finish the current small-CISPO run, repair the small-GSPO startup probe, then complete paired analyses and independent training seeds.
-
-The earlier GSM8K stress-test ideas (more off-policy updates or a higher learning rate) remain optional experiments. They have not been completed merely because they appeared in the proposal, and the current ALFWorld methods must not be relabeled as the old `token_wide` / `seq_narrow` pilot.
-
-## Notes
-
-- `results/v1` was produced with the old reward; the current `grpo_clipping_experiment.py` is the v2 version. When plotting v1 with `plot_pilot.py`, the "Boxed-answer rate" panel label does not apply.
-- Full hyperparameters for each run are in `results/*/<run>/run_config.json`; per-step metrics are in `log_history.json`.
+The repository's surrounding framework code comes from ARLArena. Our documented cluster experiments used a pinned upstream revision and separate runtime adaptations; the evidence and current plan identify those differences.

@@ -1,0 +1,95 @@
+# GRPO Stability Lab
+
+**Clipping 什么时候能帮助小模型更好、更稳定地学习？**
+
+[English](README.md) · 简体中文 · [研究规划](course_project_grpo_clipping/docs/post_midterm_plan.md) · [实验结果](course_project_grpo_clipping/post_midterm/README.md) · [文档导航](course_project_grpo_clipping/docs/README.md)
+
+我们研究强化学习训练中，**clipping 的设计、任务难度与模型能力如何共同影响学习效果**。目标是先检验 ARLArena 在较大模型上描述的现象，再寻找小模型能够学习的任务，研究 clipping 是否有帮助，以及哪种设计更有效。
+
+NYU NLP 课程项目 · **Yuxuan Feng、Yixuan Ma、Lilei Wu**
+
+## 我们想回答什么
+
+在强化学习更新中，clipping 会限制新旧策略概率变化对更新的影响。合适的限制可能减少不稳定更新，也可能限制有用的学习。本项目讨论策略损失／重要性采样中的 clipping，它与梯度范数裁剪是不同机制。
+
+| 研究问题 | 我们准备怎样回答 |
+|---|---|
+| **较大模型上的现象是否与论文一致？** | 在 4B ALFWorld 设置中比较官方 CISPO 与 GSPO。 |
+| **什么任务适合用来研究小模型？** | 根据初始能力、成功轨迹频率和短程学习结果校准难度。 |
+| **Clipping 有没有帮助，哪种更有帮助？** | 先做条件匹配的有／无 clipping 对照，再比较粒度和强度，观察成功率、学习效率与稳定性。 |
+
+我们最终希望给出有证据支持的回答：**小模型在什么任务条件下需要 clipping，哪些设计带来收益，又有哪些代价。** 任务校准和新的消融仍是计划，尚未完成。
+
+## 我们的思路是怎样发展到这里的
+
+最初，我们在 **0.5B 模型＋LoRA＋GSM8K** 上做了四组 pilot。没有观察到预期的宽裁剪崩溃；窄序列裁剪虽然明显触发，却没有显示准确率优势。这让我们产生疑问：原先的任务或更新条件，是否不足以体现 clipping 的稳定性价值？
+
+随后，我们转向需要连续执行动作的 **ALFWorld 多轮任务**。当前小模型 CISPO 又出现成功率很低、反复执行同一动作的问题。因此，下一步需要先找到能提供足够成功经验、同时仍有提升空间的任务。
+
+“原任务可能太简单”和“新任务可能太难”都是工作假设。初始化、奖励和更新设置也发生了变化，原因还需要分别检验。我们会先用独立校准数据选择任务，再比较算法。
+
+```mermaid
+flowchart LR
+    A["检验论文原规模现象<br/>4B CISPO 与 GSPO"] --> B["理解小模型行为<br/>GSM8K pilot 与 ALFWorld"]
+    B --> C["校准可学习的任务<br/>计划阶段"]
+    C --> D["比较 clipping 设计<br/>受控消融待开展"]
+```
+
+现有实验为这条研究路径提供起点证据。具体选择标准、控制变量和完成条件见[研究规划](course_project_grpo_clipping/docs/post_midterm_plan.md)。
+
+## 我们已经做了什么
+
+| 工作 | 当前证据 | 它说明了什么 |
+|---|---|---|
+| **小模型 pilot**：Qwen2.5-0.5B＋LoRA，GSM8K | 四组各 300 个 optimizer steps；最终逐回答正确率 **36.88%–39.69%**。 | 裁剪行为存在差异，但未观察到预期崩溃，也未发现明确的序列裁剪准确率优势。[Pilot 报告](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
+| **较大模型参考**：Qwen3-4B RFT＋GSPO，ALFWorld | 完成 200 轮；最终成功率 **85.94%**，最大回撤 **23.44 个百分点**。 | 整体提高，但中途有明显下降并恢复；CISPO 对照尚未齐全。[实验结果](course_project_grpo_clipping/post_midterm/README.md) |
+| **小模型行为诊断**：Qwen2.5-0.5B＋CISPO，ALFWorld | 已下载日志到 126 轮；第 125 轮验证 **0/128 成功**，**99.89%** 的动作选择候选列表第一项。 | 合法动作可以退化成无进展的重复，具体诱因仍需受控诊断。[进度与诊断](course_project_grpo_clipping/docs/current_progress.md) |
+
+**证据截至 2026-12-11 16:49，Asia/Shanghai。** 小 CISPO 训练日志下载于 16:17。当时 4B CISPO 仍排队，小 GSPO 最近一次尝试在训练前失败。具体作业号与故障沿革见[运行进度](course_project_grpo_clipping/docs/current_progress.md)。
+
+<details>
+<summary><strong>展开查看已完成的 4B GSPO 曲线</strong></summary>
+
+![4B GSPO 验证成功率与回撤](course_project_grpo_clipping/post_midterm/gspo_validation_curve.png)
+
+一个训练 seed，40 次验证；最终为 **110/128 = 85.9375%**。中途的下降说明它并非全程平稳提升。[验证数据 CSV](course_project_grpo_clipping/post_midterm/gspo_validation.csv) · [曲线 PDF](course_project_grpo_clipping/post_midterm/gspo_validation_curve.pdf)
+
+</details>
+
+## 接下来想实现什么
+
+| 阶段 | 具体交付 |
+|---|---|
+| **补齐已有对照** | 优先推进 4B CISPO，收集小 CISPO 的最终结果，修复小 GSPO 启动；保留未完成和失败记录。 |
+| **找到适合小模型的任务** | 固定一组能稳定采到成功轨迹、短程可学、仍有提升空间的任务；选择不依赖哪种 clipping 获胜。 |
+| **测量 clipping 的作用** | 条件匹配的无 clipping 对照、不同粒度／强度比较，以及多个独立训练 seed。 |
+| **解释结果** | 完整学习曲线、成功率、回撤与恢复、行为诊断，以及适用范围清楚的结论。 |
+
+候选任务与新消融尚未最终确定。原有四组 ALFWorld 实验会继续作为研究记录保留，后续实验在此基础上展开。
+
+## 从哪里开始阅读或复现
+
+| 我想了解…… | 阅读入口 |
+|---|---|
+| 研究动机、实验选择与后续目标 | [期中后研究规划](course_project_grpo_clipping/docs/post_midterm_plan.md) |
+| 已有结果及对应数据 | [ALFWorld 结果](course_project_grpo_clipping/post_midterm/README.md)与 [GSM8K pilot 报告](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
+| 怎样运行历史 GSM8K pilot | [环境与复现命令](course_project_grpo_clipping/docs/gsm8k_pilot.md#reproducing-the-pilot) |
+| 自己实现的代码、配置和图表在哪 | [项目目录说明](course_project_grpo_clipping/README.md) |
+| 如何接手实验、避免重复工作 | 先看[当前进度](course_project_grpo_clipping/docs/current_progress.md)，再读 [agent.md](agent.md) |
+
+本组代码和公开结果集中在 **[course_project_grpo_clipping/](course_project_grpo_clipping/)**。根目录其余框架代码继承自 ARLArena；[文档导航](course_project_grpo_clipping/docs/README.md)区分当前规划、历史实验与运行交接。
+
+## 怎样理解现有结论
+
+- CISPO／GSPO 主对照尚未齐全，每组目前只有一个训练 seed，尚未证明哪种方法总体更稳定。
+- 官方两方法的实际 loss 聚合也不同，因此比较的是完整方法；要隔离 clipping，需要额外控制变量。
+- 4B 是 Qwen3、ALFWorld RFT 初始化，0.5B 是 Qwen2.5 Instruct；现有差异不能单独归因于参数量或任务难度。
+- GSM8K pilot 缺少无 clipping 对照，token_wide 也不等于官方 CISPO。GSM8K 报告逐回答正确率，而非 pass@8；ALFWorld 报告 valid_seen 的任务成功率。
+
+公开材料包括 GSM8K 代码、配置和日志，以及 ALFWorld 汇总结果和图表。原始集群记录、ALFWorld 完整运行配置及 checkpoint 保留在本地／集群；公开 ALFWorld 材料支持结果审阅，尚不是完整训练发布包。
+
+## 团队与上游工作
+
+本项目由 **Yuxuan Feng、Yixuan Ma、Lilei Wu** 完成，基于 [ARLArena](https://github.com/WillDreamer/ARL-Arena) 开展实证研究。本组工作包括实验设计、TRL／LoRA pilot、奖励和行为诊断、结果分析及进行中的复现。
+
+上游代码保留原 [LICENSE](LICENSE)，reference 分支保存上游快照。集群 ALFWorld 使用固定官方 commit 与经过记录的运行适配和验证导出补丁，细节见 [agent.md](agent.md)。论文：[ARLArena: A Unified Framework for Stable Agentic Reinforcement Learning](https://arxiv.org/abs/2602.21534)。

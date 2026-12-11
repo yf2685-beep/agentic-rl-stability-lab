@@ -1,5 +1,7 @@
 # 当前研究进度：GSM8K pilot → ALFWorld 正式方法比较
 
+[项目介绍](../../README.zh-CN.md) · [文档导航](README.md) · [研究规划](post_midterm_plan.md) · [结果页](../post_midterm/README.md)
+
 更新日期：**2026-12-11，Asia/Shanghai**。最近远端状态确认：**12/11 16:49**；小模型 CISPO 的下载日志截至 **16:17、126/200**。本次 GitHub 更新整理已有证据，没有重新查询集群；本文不是实时监控。
 
 详细背景与交接见仓库根目录 [agent.md](../../agent.md)，接下来的任务见[期中后规划](post_midterm_plan.md)，曲线与汇总指标见[公开结果附录](../post_midterm/README.md)。

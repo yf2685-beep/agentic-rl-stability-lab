@@ -1,8 +1,10 @@
-# Final Project 实验与讨论交接记录
+# Agent RL Stability Lab · 实验与讨论交接记录
 
 [English overview](README.md) · [中文项目介绍](README.zh-CN.md) · [文档导航](course_project_grpo_clipping/docs/README.md)
 
 本文用于接手实验，保留参数、讨论背景、作业沿革和后续约束。首次了解项目可先读中英文首页；当前研究设计以期中后规划为准，运行状态需要按时间戳核对。
+
+项目名称为 **Agent RL Stability Lab**，GitHub 地址为 [yf2685-beep/agent-rl-stability-lab](https://github.com/yf2685-beep/agent-rl-stability-lab)。首页的 [ALFWorld 动图](course_project_grpo_clipping/demo/README.md)取自历史 4B CISPO-SM 冒烟测试的一条成功轨迹，用示意回放展示“找杯子 → 拿起 → 走到边桌 → 放下”；它不是正式 GSPO 或小模型实验的结果展示。
 
 > GitHub 同步版（2026-12-11）：快速阅读 [当前进度](course_project_grpo_clipping/docs/current_progress.md)、[期中后规划](course_project_grpo_clipping/docs/post_midterm_plan.md) 和 [公开结果附录](course_project_grpo_clipping/post_midterm/README.md)。本次公开同步文档、验证曲线及汇总指标；原始集群日志、内部配置和节点快照保留在本地／集群，文中相关来源以存档路径标注。
 

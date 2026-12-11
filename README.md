@@ -1,4 +1,4 @@
-# GRPO Stability Lab
+# Agent RL Stability Lab
 
 **When does clipping help small-model reinforcement learning?**
 
@@ -7,6 +7,14 @@ English · [简体中文](README.zh-CN.md) · [Research plan](course_project_grp
 We study how **clipping design, task difficulty and model capability** interact during language-model reinforcement learning. Our goal is to reproduce the larger-model behavior reported in [ARLArena](https://arxiv.org/abs/2602.21534), then identify tasks on which a smaller model can learn and test whether clipping improves its performance or stability.
 
 NYU NLP course project · **Yuxuan Feng, Yixuan Ma and Lilei Wu**
+
+## An ALFWorld task in action
+
+An agent reads the room description, chooses an action and uses the environment's feedback to decide what to do next. Here, the goal is to **find a mug and put it on the side table**.
+
+![Recorded ALFWorld task: find a mug on the dining table, pick it up, move to the side table and place it there](course_project_grpo_clipping/docs/assets/alfworld-task-demo.gif)
+
+A schematic replay of one successful **4B CISPO-SM smoke-test** episode. The four actions are recorded; the room layout, movement and timing are illustrative. This is not simulator footage or evidence of aggregate method performance. [Static image](course_project_grpo_clipping/docs/assets/alfworld-task-demo.png) · [Transcript, source and renderer](course_project_grpo_clipping/demo/README.md)
 
 ## What we want to find out
 
@@ -72,6 +80,7 @@ Detailed task choices and new ablations have not been finalized. The existing fo
 
 | I want to… | Start here |
 | --- | --- |
+| See what the agent actually does | [ALFWorld task demo and transcript](course_project_grpo_clipping/demo/README.md) |
 | Understand the motivation and experimental decisions | [Post-midterm research plan](course_project_grpo_clipping/docs/post_midterm_plan.md) |
 | Review the available results | [ALFWorld results](course_project_grpo_clipping/post_midterm/README.md) and [GSM8K pilot report](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
 | Run the historical GSM8K pilot | [Setup and commands](course_project_grpo_clipping/docs/gsm8k_pilot.md#reproducing-the-pilot) |

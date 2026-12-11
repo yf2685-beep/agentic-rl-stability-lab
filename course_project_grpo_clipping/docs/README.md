@@ -17,6 +17,7 @@
 ## 按用途查找
 
 - **展示或向队友介绍项目**：使用中英文首页；其中已区分完成、进行中和计划中的工作。
+- **直观看懂 ALFWorld 任务**：查看[任务动图、四步动作与来源说明](../demo/README.md)，也可使用[静态图](assets/alfworld-task-demo.png)。
 - **查看或复核结果**：GSM8K 的[配置与日志](../results/v2/)；ALFWorld 的[结果汇总](../post_midterm/results_summary.json)、[验证 CSV](../post_midterm/gspo_validation.csv)与[曲线](../post_midterm/gspo_validation_curve.png)。
 - **运行历史 pilot**：查看 [GSM8K 复现步骤](gsm8k_pilot.md#reproducing-the-pilot)，并从项目目录执行命令。
 - **接手集群工作**：先核对当前进度的时间，再读取 agent.md；已有作业是否还在运行需要重新查询。

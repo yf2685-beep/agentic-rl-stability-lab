@@ -20,6 +20,7 @@ This directory contains our course-project implementation, results and research 
 | [results/v2/](results/v2/) | Main pilot: four runs with configuration files, per-step logs and a comparison figure. |
 | [results/v1/](results/v1/) | Earlier reward-design failure, retained with its original results. |
 | [post_midterm/](post_midterm/) | Public ALFWorld validation data, figures and aggregate results. |
+| [demo/](demo/README.md) | A recorded ALFWorld task example and the script that renders its schematic replay. |
 | [docs/](docs/README.md) | Current research plan, progress, pilot guide and historical proposal. |
 
 ## Use the material

@@ -1,4 +1,4 @@
-# GRPO Stability Lab
+# Agent RL Stability Lab
 
 **Clipping 什么时候能帮助小模型更好、更稳定地学习？**
 
@@ -7,6 +7,14 @@
 我们研究强化学习训练中，**clipping 的设计、任务难度与模型能力如何共同影响学习效果**。目标是先检验 ARLArena 在较大模型上描述的现象，再寻找小模型能够学习的任务，研究 clipping 是否有帮助，以及哪种设计更有效。
 
 NYU NLP 课程项目 · **Yuxuan Feng、Yixuan Ma、Lilei Wu**
+
+## 一个 ALFWorld 任务是怎样完成的
+
+Agent 读取房间描述，选择动作，再根据环境反馈决定下一步。下面的目标是：**找到杯子，把它放到边桌上**。
+
+![ALFWorld 真实任务轨迹：在餐桌找到杯子、拿起杯子、走到边桌、放下杯子完成任务](course_project_grpo_clipping/docs/assets/alfworld-task-demo.gif)
+
+这是历史 **4B CISPO-SM 冒烟测试**中一条成功轨迹的示意回放：四条动作来自实际记录，房间布局、移动过程与时间为演示设计，并非模拟器录像。这个例子用于说明任务形态，不能代表算法的总体表现。[静态图](course_project_grpo_clipping/docs/assets/alfworld-task-demo.png) · [完整动作、来源与生成脚本](course_project_grpo_clipping/demo/README.md)
 
 ## 我们想回答什么
 
@@ -71,6 +79,7 @@ flowchart LR
 
 | 我想了解…… | 阅读入口 |
 |---|---|
+| Agent 实际在执行什么任务 | [ALFWorld 动图与动作记录](course_project_grpo_clipping/demo/README.md) |
 | 研究动机、实验选择与后续目标 | [期中后研究规划](course_project_grpo_clipping/docs/post_midterm_plan.md) |
 | 已有结果及对应数据 | [ALFWorld 结果](course_project_grpo_clipping/post_midterm/README.md)与 [GSM8K pilot 报告](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
 | 怎样运行历史 GSM8K pilot | [环境与复现命令](course_project_grpo_clipping/docs/gsm8k_pilot.md#reproducing-the-pilot) |

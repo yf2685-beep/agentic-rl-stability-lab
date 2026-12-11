@@ -1,0 +1,61 @@
+{
+  "title": "ALFWorld: a recorded pick-and-place task",
+  "presentation": "Schematic replay of recorded actions; room geometry, movement paths and timing are illustrative, not simulator footage.",
+  "source": {
+    "experiment": "Qwen3-4B ALFWorld RFT, CISPO-SM, one-iteration smoke",
+    "job_id": "25891896",
+    "validation_step": 1,
+    "trajectory_id": "f7712f0d-59cf-4e47-8d95-12f14317d622",
+    "validation_file_sha256": "a757a71e206f8c6626c7290958beca5219c2d71050063c4dcd7c8fffb2e55dcf",
+    "selection": "One successful example selected from the 17 successful trajectories in a 128-trajectory smoke validation. This is not the completed GSPO run or a small-model result."
+  },
+  "task": {
+    "original": "put a mug in sidetable.",
+    "display": "Put a mug on the side table.",
+    "family": "pick_and_place"
+  },
+  "steps": [
+    {
+      "index": 1,
+      "title": "Find the mug",
+      "action": "go to diningtable 1",
+      "observation_before": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a diningtable 1, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a sidetable 2, and a sidetable 1.",
+      "observation_after": "You arrive at diningtable 1. On the diningtable 1, you see a creditcard 3, a creditcard 2, a keychain 3, a keychain 2, a mug 3, a mug 2, a mug 1, a pen 2, a pen 1, a pencil 3, and a pencil 1.",
+      "feedback_display": "At diningtable 1: mug 1, mug 2, mug 3, ...",
+      "feedback_display_note": "Shortened recorded observation."
+    },
+    {
+      "index": 2,
+      "title": "Pick it up",
+      "action": "take mug 1 from diningtable 1",
+      "observation_before": "You arrive at diningtable 1. On the diningtable 1, you see a creditcard 3, a creditcard 2, a keychain 3, a keychain 2, a mug 3, a mug 2, a mug 1, a pen 2, a pen 1, a pencil 3, and a pencil 1.",
+      "observation_after": "You pick up the mug 1 from the diningtable 1.",
+      "feedback_display": "You pick up mug 1 from diningtable 1.",
+      "feedback_display_note": "Shortened recorded observation."
+    },
+    {
+      "index": 3,
+      "title": "Reach the target",
+      "action": "go to sidetable 1",
+      "observation_before": "You pick up the mug 1 from the diningtable 1.",
+      "observation_after": "You arrive at sidetable 1. On the sidetable 1, you see a keychain 1.",
+      "feedback_display": "At sidetable 1: a keychain is visible.",
+      "feedback_display_note": "Shortened recorded observation."
+    },
+    {
+      "index": 4,
+      "title": "Place and finish",
+      "action": "move mug 1 to sidetable 1",
+      "observation_before": "You arrive at sidetable 1. On the sidetable 1, you see a keychain 1.",
+      "observation_after": null,
+      "feedback_display": "Successful episode. Exported episode score: +10.",
+      "feedback_display_note": "Episode outcome; no separate post-terminal observation was exported."
+    }
+  ],
+  "outcome": {
+    "exported_episode_score": 10.0,
+    "exported_episode_reward": 10.0,
+    "score_repeated_on_all_exported_turns": true,
+    "note": "The exported episode score is repeated on each turn. The animation shows +10 only as the episode outcome, not as a per-action reward."
+  }
+}

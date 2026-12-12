@@ -4,18 +4,24 @@
 
 这一阶段在多轮 ALFWorld 环境中比较官方 CISPO 与 GSPO，覆盖 **4B 和 0.5B 两种模型设置**。本页集中展示已有结果；作业号、资源请求和故障处理见[运行进度](../docs/current_progress.md)。
 
-**证据截至 2026-12-11 16:49，Asia/Shanghai。** 小 CISPO 的下载日志截至 16:17、126/200。本页整理已有证据，不是实时监控。
+**结果更新于 2026-12-12（北京时间）。** 两个 4B 作业均已完成，最终验证和 checkpoint 已核验。
 
 ## 目前拿到了什么
 
 | 设置 | 最后核实阶段 | 已有结果 |
 |---|---|---|
 | **4B GSPO** | 完整完成，200/200 轮 | 最终 **110/128 = 85.9375%**；最大回撤 **23.4375 个百分点**。 |
-| **4B CISPO** | 排队 | 尚无正式训练结果，不能完成较大模型的方法比较。 |
-| **0.5B CISPO** | 运行中；已下载到 126/200 | 第 125 步验证 **0/128**，存在明显的重复动作退化。 |
+| **4B CISPO** | 完整完成，200/200 轮 | 最终 **60/128 = 46.875%**；最大回撤 **50.78125 个百分点**。 |
+| **0.5B CISPO** | 在归档后取消，已完成 132/200 | 最后一次验证（第 130 步）为 **0/128**。第 125 步轨迹显示明显的重复动作退化。 |
 | **0.5B GSPO** | 最近尝试在训练前失败 | 启动失败属于工程问题，不能记为算法成功率为零。 |
 
-这组结果提供了一个完整的 GSPO 学习过程和一个小模型行为诊断；方法对照仍需补齐。
+## 4B CISPO 与 GSPO
+
+![4B CISPO 和 GSPO 的验证成功率与回撤](4b_comparison/alfworld_4b_learning_curves.png)
+
+CISPO 在前 50 步的每次验证都领先，第 105 步达到 82.81%，第 170 步降至 32.03%。GSPO 有明显中期回撤，但在第 145 步恢复至此前峰值以上，最终领先 CISPO 39.06 个百分点。早期领先和后期差异符合期中预设的方向。两组缺少第 0 步验证，且第 5→50 步净增幅接近，最初学习速度仍无法确定。
+
+[完整分析与训练指标图](4b_comparison/README.md) · [两组汇总指标](4b_comparison/metrics.csv) · [曲线 PDF](4b_comparison/alfworld_4b_learning_curves.pdf)
 
 ## 4B GSPO：最终提高，中途有明显回撤
 
@@ -50,7 +56,8 @@
 
 | 文件 | 内容 |
 |---|---|
-| [results_summary.json](results_summary.json) | 四组最后确认状态、GSPO 终点／峰值／回撤、小 CISPO 行为计数及解释限制。 |
+| [results_summary.json](results_summary.json) | 四组最后确认状态、两组 4B 终点与回撤、小 CISPO 行为计数。 |
+| [4B 对照摘要](4b_comparison/summary.json) | 两组逐步验证的描述性统计与源日志校验值。 |
 | [gspo_validation.csv](gspo_validation.csv) | 40 个 GSPO 验证点，每个点的 step、success_rate、successes 和 tasks。 |
 | [gspo_validation_curve.png](gspo_validation_curve.png) | 供阅读的成功率与回撤图。 |
 | [gspo_validation_curve.pdf](gspo_validation_curve.pdf) | 可用于报告的同一张曲线图。 |
@@ -59,6 +66,6 @@ CSV 与已审计原始日志的验证序列一致。公开文件不包括原始�
 
 ## 下一份证据要回答什么
 
-接下来需要补齐 4B CISPO 和小 GSPO 对照，并对小模型进行任务校准及独立训练重复。当前两种规模还改变了模型家族与初始化，官方两种方法也有 loss 聚合差异。新的 clipping 机制消融需要单独控制这些因素。
+接下来需要补齐小 GSPO 对照，并对小模型进行任务校准及独立训练重复。当前两种规模还改变了模型家族与初始化，官方两种方法也有 loss 聚合差异。新的 clipping 机制消融需要单独控制这些因素。
 
 [查看任务选择与消融规划](../docs/post_midterm_plan.md) · [查看最后确认的作业状态](../docs/current_progress.md)

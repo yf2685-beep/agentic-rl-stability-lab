@@ -51,17 +51,17 @@ The current experiments establish the starting evidence for this research path. 
 | Work | Evidence so far | What it tells us |
 | --- | --- | --- |
 | **Small-model pilot** — Qwen2.5-0.5B + LoRA on GSM8K | Four 300-step runs; final per-answer accuracy **36.88%–39.69%**. | Clipping behavior differed, but the expected collapse and a clear sequence-clipping accuracy advantage were not observed. [Pilot report](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
-| **Larger-model reference** — Qwen3-4B RFT + GSPO on ALFWorld | Complete 200-iteration run; final success **85.94%**, maximum drawdown **23.44 percentage points**. | The run improved overall, with a substantial decline and subsequent recovery. The CISPO comparison remains incomplete. [Results](course_project_grpo_clipping/post_midterm/README.md) |
-| **Small-model diagnosis** — Qwen2.5-0.5B + CISPO on ALFWorld | Saved log through iteration 126; validation 125 has **0/128 successes** and **99.89% first-listed-action choices**. | Legal actions can become repetitive without accomplishing the task. The cause needs controlled diagnosis. [Progress and diagnosis](course_project_grpo_clipping/docs/current_progress.md) |
+| **4B method comparison** — Qwen3-4B RFT on ALFWorld | Both completed 200 iterations. Final success was **46.88% CISPO** and **85.94% GSPO**. Maximum drawdown was **50.78** and **23.44 points**, respectively. | CISPO led early and declined late. GSPO recovered from its mid-run drawdown. [Analysis](course_project_grpo_clipping/post_midterm/4b_comparison/README.md) |
+| **Small-model diagnosis** — Qwen2.5-0.5B + CISPO on ALFWorld | Saved through iteration 132. Validation 125 had **0/128 successes** and **99.89% first-listed-action choices**. | Legal actions can become repetitive without accomplishing the task. The cause needs controlled diagnosis. [Progress and diagnosis](course_project_grpo_clipping/docs/current_progress.md) |
 
-**Evidence cutoff: December 11, 2026, 16:49 Asia/Shanghai.** Small-CISPO training metrics were downloaded at 16:17. At that check, 4B CISPO was queued and the latest small-GSPO attempt had failed before training. [Job status and history](course_project_grpo_clipping/docs/current_progress.md) are kept separately from this overview.
+The 4B comparison was completed and archived by December 12, 2026, Asia/Shanghai. The small CISPO run was archived and stopped after iteration 132. The latest small-GSPO attempt failed before training. [Job status and history](course_project_grpo_clipping/docs/current_progress.md)
 
 <details>
-<summary><strong>View the completed 4B GSPO curve</strong></summary>
+<summary><strong>View both 4B learning curves</strong></summary>
 
-![4B GSPO validation success and drawdown](course_project_grpo_clipping/post_midterm/gspo_validation_curve.png)
+![4B CISPO and GSPO validation success and drawdown](course_project_grpo_clipping/post_midterm/4b_comparison/alfworld_4b_learning_curves.png)
 
-One training seed, 40 validation observations. Final evaluation: **110/128 = 85.9375%**. The intermediate decline prevents describing this run as uniformly stable. [Validation CSV](course_project_grpo_clipping/post_midterm/gspo_validation.csv) · [Figure PDF](course_project_grpo_clipping/post_midterm/gspo_validation_curve.pdf)
+One training seed per method and 40 validation observations per run. [Metrics CSV](course_project_grpo_clipping/post_midterm/4b_comparison/metrics.csv) · [Figure PDF](course_project_grpo_clipping/post_midterm/4b_comparison/alfworld_4b_learning_curves.pdf)
 
 </details>
 
@@ -69,7 +69,7 @@ One training seed, 40 validation observations. Final evaluation: **110/128 = 85.
 
 | Milestone | Deliverable |
 | --- | --- |
-| **Complete the existing comparisons** | Prioritize 4B CISPO, collect the small-CISPO final result and repair small-GSPO startup; retain incomplete runs and failures in the record. |
+| **Complete the small-model comparison** | Repair small-GSPO startup and retain incomplete runs and failures in the record. |
 | **Find tasks suited to the small model** | A fixed task selection with repeatable success signals, short-run learning and room to improve, chosen independently of which clipping method wins. |
 | **Measure the contribution of clipping** | Matched no-clipping controls and comparisons of clipping granularity or strength, with fixed training conditions and independent seeds. |
 | **Explain the outcomes** | Full learning curves, success rates, recovery and drawdown, behavior diagnostics and clearly scoped conclusions. |

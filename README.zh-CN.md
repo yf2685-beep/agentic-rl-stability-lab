@@ -50,17 +50,17 @@ flowchart LR
 | 工作 | 当前证据 | 它说明了什么 |
 |---|---|---|
 | **小模型 pilot**：Qwen2.5-0.5B＋LoRA，GSM8K | 四组各 300 个 optimizer steps；最终逐回答正确率 **36.88%–39.69%**。 | 裁剪行为存在差异，但未观察到预期崩溃，也未发现明确的序列裁剪准确率优势。[Pilot 报告](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
-| **较大模型参考**：Qwen3-4B RFT＋GSPO，ALFWorld | 完成 200 轮；最终成功率 **85.94%**，最大回撤 **23.44 个百分点**。 | 整体提高，但中途有明显下降并恢复；CISPO 对照尚未齐全。[实验结果](course_project_grpo_clipping/post_midterm/README.md) |
-| **小模型行为诊断**：Qwen2.5-0.5B＋CISPO，ALFWorld | 已下载日志到 126 轮；第 125 轮验证 **0/128 成功**，**99.89%** 的动作选择候选列表第一项。 | 合法动作可以退化成无进展的重复，具体诱因仍需受控诊断。[进度与诊断](course_project_grpo_clipping/docs/current_progress.md) |
+| **4B 方法对照**：Qwen3-4B RFT，ALFWorld | 两组都完成 200 步。CISPO 与 GSPO 最终成功率分别为 **46.88%**、**85.94%**，最大回撤分别为 **50.78**、**23.44 个百分点**。 | CISPO 早期领先、后期退化，GSPO 中期回撤后恢复。[结果分析](course_project_grpo_clipping/post_midterm/4b_comparison/README.md) |
+| **小模型行为诊断**：Qwen2.5-0.5B＋CISPO，ALFWorld | 已归档至第 132 步。第 125 步验证 **0/128 成功**，**99.89%** 的动作选择候选列表第一项。 | 合法动作可以退化成无进展的重复，具体诱因仍需受控诊断。[进度与诊断](course_project_grpo_clipping/docs/current_progress.md) |
 
-**证据截至 2026-12-11 16:49，Asia/Shanghai。** 小 CISPO 训练日志下载于 16:17。当时 4B CISPO 仍排队，小 GSPO 最近一次尝试在训练前失败。具体作业号与故障沿革见[运行进度](course_project_grpo_clipping/docs/current_progress.md)。
+两组 4B 对照已于 2026-12-12 完成并归档（北京时间）。小 CISPO 在第 132 步后归档并停止，小 GSPO 最近一次尝试在训练前失败。[运行进度与故障沿革](course_project_grpo_clipping/docs/current_progress.md)
 
 <details>
-<summary><strong>展开查看已完成的 4B GSPO 曲线</strong></summary>
+<summary><strong>展开查看两组 4B 训练曲线</strong></summary>
 
-![4B GSPO 验证成功率与回撤](course_project_grpo_clipping/post_midterm/gspo_validation_curve.png)
+![4B CISPO 与 GSPO 的验证成功率与回撤](course_project_grpo_clipping/post_midterm/4b_comparison/alfworld_4b_learning_curves.png)
 
-一个训练 seed，40 次验证；最终为 **110/128 = 85.9375%**。中途的下降说明它并非全程平稳提升。[验证数据 CSV](course_project_grpo_clipping/post_midterm/gspo_validation.csv) · [曲线 PDF](course_project_grpo_clipping/post_midterm/gspo_validation_curve.pdf)
+每种方法一个训练 seed，各 40 次验证。[汇总指标 CSV](course_project_grpo_clipping/post_midterm/4b_comparison/metrics.csv) · [曲线 PDF](course_project_grpo_clipping/post_midterm/4b_comparison/alfworld_4b_learning_curves.pdf)
 
 </details>
 
@@ -68,7 +68,7 @@ flowchart LR
 
 | 阶段 | 具体交付 |
 |---|---|
-| **补齐已有对照** | 优先推进 4B CISPO，收集小 CISPO 的最终结果，修复小 GSPO 启动；保留未完成和失败记录。 |
+| **补齐小模型对照** | 修复小 GSPO 启动，保留未完成和失败记录。 |
 | **找到适合小模型的任务** | 固定一组能稳定采到成功轨迹、短程可学、仍有提升空间的任务；选择不依赖哪种 clipping 获胜。 |
 | **测量 clipping 的作用** | 条件匹配的无 clipping 对照、不同粒度／强度比较，以及多个独立训练 seed。 |
 | **解释结果** | 完整学习曲线、成功率、回撤与恢复、行为诊断，以及适用范围清楚的结论。 |

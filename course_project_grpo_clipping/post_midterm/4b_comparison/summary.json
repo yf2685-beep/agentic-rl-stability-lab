@@ -1,0 +1,293 @@
+{
+  "cispo": {
+    "evaluations": 40,
+    "first": {
+      "step": 5,
+      "rate": 0.34375,
+      "successes": 44,
+      "tasks": 128
+    },
+    "best": {
+      "step": 105,
+      "rate": 0.828125,
+      "successes": 106,
+      "tasks": 128
+    },
+    "last": {
+      "step": 200,
+      "rate": 0.46875,
+      "successes": 60,
+      "tasks": 128
+    },
+    "step_200": {
+      "step": 200,
+      "rate": 0.46875,
+      "successes": 60,
+      "tasks": 128
+    },
+    "maximum_drawdown": {
+      "from_step": 105,
+      "to_step": 170,
+      "percentage_points": 50.78125,
+      "recovery_step": null
+    },
+    "diagnostics": {
+      "actor/grad_norm": {
+        "last": [
+          200,
+          0.43807777265707654
+        ],
+        "min": [
+          144,
+          0.16930423407918876
+        ],
+        "max": [
+          154,
+          39.258580513795216
+        ]
+      },
+      "actor/kl_loss": {
+        "last": [
+          200,
+          1.5471381427986282
+        ],
+        "min": [
+          1,
+          0.00487950160735636
+        ],
+        "max": [
+          128,
+          3.321372515034108
+        ]
+      },
+      "actor/ppo_kl": {
+        "last": [
+          200,
+          0.0008953614467437937
+        ],
+        "min": [
+          72,
+          0.0006892263337872266
+        ],
+        "max": [
+          128,
+          12.411801471596672
+        ]
+      },
+      "episode/success_rate": {
+        "last": [
+          200,
+          0.3984375
+        ],
+        "min": [
+          1,
+          0.015625
+        ],
+        "max": [
+          148,
+          0.8671875
+        ]
+      },
+      "episode/valid_action_ratio": {
+        "last": [
+          200,
+          0.4993303716182709
+        ],
+        "min": [
+          1,
+          0.06031249836087227
+        ],
+        "max": [
+          110,
+          1.0
+        ]
+      },
+      "episode/valid_response_format_ratio": {
+        "last": [
+          200,
+          0.4995535612106323
+        ],
+        "min": [
+          1,
+          0.062187500298023224
+        ],
+        "max": [
+          70,
+          1.0
+        ]
+      }
+    }
+  },
+  "gspo": {
+    "evaluations": 40,
+    "first": {
+      "step": 5,
+      "rate": 0.265625,
+      "successes": 34,
+      "tasks": 128
+    },
+    "best": {
+      "step": 195,
+      "rate": 0.8671875,
+      "successes": 111,
+      "tasks": 128
+    },
+    "last": {
+      "step": 200,
+      "rate": 0.859375,
+      "successes": 110,
+      "tasks": 128
+    },
+    "step_200": {
+      "step": 200,
+      "rate": 0.859375,
+      "successes": 110,
+      "tasks": 128
+    },
+    "maximum_drawdown": {
+      "from_step": 95,
+      "to_step": 135,
+      "percentage_points": 23.4375,
+      "recovery_step": 145
+    },
+    "diagnostics": {
+      "actor/grad_norm": {
+        "last": [
+          200,
+          0.5126668125391006
+        ],
+        "min": [
+          38,
+          0.24146515327064613
+        ],
+        "max": [
+          83,
+          1.0656228264172871
+        ]
+      },
+      "actor/kl_loss": {
+        "last": [
+          200,
+          0.1999779401347041
+        ],
+        "min": [
+          1,
+          0.0015327948884805665
+        ],
+        "max": [
+          194,
+          0.27761324793100356
+        ]
+      },
+      "actor/ppo_kl": {
+        "last": [
+          200,
+          0.0006595386022809179
+        ],
+        "min": [
+          198,
+          0.0003195073465399724
+        ],
+        "max": [
+          170,
+          0.004829236371568351
+        ]
+      },
+      "episode/success_rate": {
+        "last": [
+          200,
+          0.78125
+        ],
+        "min": [
+          1,
+          0.015625
+        ],
+        "max": [
+          163,
+          0.9453125
+        ]
+      },
+      "episode/valid_action_ratio": {
+        "last": [
+          200,
+          0.995312511920929
+        ],
+        "min": [
+          1,
+          0.059843748807907104
+        ],
+        "max": [
+          127,
+          0.9997702240943909
+        ]
+      },
+      "episode/valid_response_format_ratio": {
+        "last": [
+          200,
+          0.9957031011581421
+        ],
+        "min": [
+          1,
+          0.06171875074505806
+        ],
+        "max": [
+          108,
+          1.0
+        ]
+      }
+    }
+  },
+  "cispo_archive_verified": true,
+  "matched_steps": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    145,
+    150,
+    155,
+    160,
+    165,
+    170,
+    175,
+    180,
+    185,
+    190,
+    195,
+    200
+  ],
+  "step_200_gap_cispo_minus_gspo_pp": -39.0625,
+  "steps_151_to_200_matched_means": {
+    "cispo": 0.45859375,
+    "gspo": 0.7953125
+  },
+  "source_sha256": {
+    "cispo": "41e38f1f1cf17a8c4b61f3bd6bdbf6123694ea1699b92bc292a95cb5cb776dd4",
+    "gspo": "bb9fb41adf870f4418070935636350d06959d603c0e61d54913fa454f66aa6f3"
+  },
+  "interpretation": "Descriptive comparison of one training run per method. Matched steps do not provide independent training replicates."
+}

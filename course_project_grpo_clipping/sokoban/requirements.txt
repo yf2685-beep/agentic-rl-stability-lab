@@ -1,0 +1,12 @@
+# Observed installation pins. Use a GPU Colab runtime with Python 3.12 and PyTorch 2.9.0+cu126.
+# transformers/accelerate/pandas versions were not captured; do not claim this is a lockfile.
+numpy==1.26.4
+gym==0.26.2
+gym_sokoban==0.0.6
+ray==2.45.0
+hydra-core==1.3.2
+peft==0.18.1
+transformers
+accelerate
+pandas
+matplotlib

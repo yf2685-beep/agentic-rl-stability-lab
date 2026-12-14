@@ -1,0 +1,189 @@
+{
+  "scope": "Single training seed (42), 100 rollout iterations per method, all statistics from archived CSVs. No significance tests.",
+  "training": {
+    "CISPO": {
+      "iterations": 100,
+      "statistics": {
+        "success_rate": {
+          "mean": 0.195625,
+          "sample_sd": 0.16611057797792894,
+          "max": 0.75,
+          "min": 0.0,
+          "last": 0.125
+        },
+        "mean_reward": {
+          "mean": 0.41531249999999986,
+          "sample_sd": 2.0579235220716314,
+          "max": 7.237500000000001,
+          "min": -2.0000000000000004,
+          "last": -0.4000000000000002
+        },
+        "reference_kl": {
+          "mean": 0.47791769456286376,
+          "sample_sd": 0.3447179145260926,
+          "max": 1.4199372107395902,
+          "min": 0.0113345896395422,
+          "last": 0.1066131314728409
+        },
+        "off_policy_kl": {
+          "mean": 0.0017214687788826976,
+          "sample_sd": 0.001956344007728583,
+          "max": 0.0109884173741301,
+          "min": 3.987751655358807e-05,
+          "last": 0.0063241509034642
+        },
+        "clip_fraction": {
+          "mean": 0.007081207450560818,
+          "sample_sd": 0.020693070432211903,
+          "max": 0.1162551440329218,
+          "min": 0.0,
+          "last": 0.1003521126760563
+        },
+        "gradient_norm": {
+          "mean": 1.3706764730624854,
+          "sample_sd": 0.9629261855068263,
+          "max": 4.27067756652832,
+          "min": 0.1660016160458326,
+          "last": 1.1335394978523254
+        },
+        "zero_advantage_fraction": {
+          "mean": 0.694375,
+          "sample_sd": 0.25029890590647774,
+          "max": 1.0,
+          "min": 0.0,
+          "last": 0.75
+        },
+        "seconds": {
+          "mean": 44.246719527244565,
+          "sample_sd": 5.852889380408674,
+          "max": 50.86854267120361,
+          "min": 26.3503475189209,
+          "last": 44.835739850997925
+        }
+      },
+      "zero_clip_iterations": 80,
+      "all_zero_advantage_iterations": 27
+    },
+    "GSPO": {
+      "iterations": 100,
+      "statistics": {
+        "success_rate": {
+          "mean": 0.23,
+          "sample_sd": 0.16898949522070744,
+          "max": 0.75,
+          "min": 0.0,
+          "last": 0.1875
+        },
+        "mean_reward": {
+          "mean": 0.8050624999999997,
+          "sample_sd": 2.0882573807123843,
+          "max": 7.30625,
+          "min": -2.0000000000000004,
+          "last": 0.3562499999999998
+        },
+        "reference_kl": {
+          "mean": 0.12042891071597062,
+          "sample_sd": 0.056365843541823654,
+          "max": 0.283143266569823,
+          "min": 0.0052963243549548,
+          "last": 0.0550100038963137
+        },
+        "off_policy_kl": {
+          "mean": 0.00042541676450143175,
+          "sample_sd": 0.0006151502268836966,
+          "max": 0.0050933865451381,
+          "min": 3.199520477548588e-05,
+          "last": 0.0002864427925211
+        },
+        "clip_fraction": {
+          "mean": 0.11988683001187256,
+          "sample_sd": 0.0943565105807515,
+          "max": 0.4205298013245033,
+          "min": 0.0,
+          "last": 0.0375457875457875
+        },
+        "gradient_norm": {
+          "mean": 0.8902379395067692,
+          "sample_sd": 0.44993306654791165,
+          "max": 2.206397622823715,
+          "min": 0.1392970643937587,
+          "last": 1.329685777425766
+        },
+        "zero_advantage_fraction": {
+          "mean": 0.55,
+          "sample_sd": 0.24873416908154553,
+          "max": 1.0,
+          "min": 0.0,
+          "last": 0.5
+        },
+        "seconds": {
+          "mean": 44.03796584367752,
+          "sample_sd": 5.846789180962021,
+          "max": 51.26924538612366,
+          "min": 24.845606803894043,
+          "last": 43.61660718917847
+        }
+      },
+      "zero_clip_iterations": 7,
+      "all_zero_advantage_iterations": 7
+    }
+  },
+  "development": {
+    "CISPO": {
+      "initial_success_rate": 0.1458333333333333,
+      "peak_success_rate": 0.3020833333333333,
+      "peak_iteration": 10,
+      "final_success_rate": 0.125,
+      "peak_to_final_drop_pp": 17.708333333333332,
+      "peak_to_final_relative_drop": 0.5862068965517241,
+      "max_drawdown_pp": 17.708333333333332,
+      "initial_mean_reward": -0.1989583333333335,
+      "final_mean_reward": -0.4239583333333336
+    },
+    "GSPO": {
+      "initial_success_rate": 0.1458333333333333,
+      "peak_success_rate": 0.25,
+      "peak_iteration": 70,
+      "final_success_rate": 0.21875,
+      "peak_to_final_drop_pp": 3.125,
+      "peak_to_final_relative_drop": 0.125,
+      "max_drawdown_pp": 9.375,
+      "initial_mean_reward": -0.1989583333333335,
+      "final_mean_reward": 0.6854166666666667
+    }
+  },
+  "held_out_test": [
+    {
+      "method": "Initial Model",
+      "success_rate": 0.1614583333333333,
+      "mean_reward": -0.0432291666666668,
+      "episodes": 192
+    },
+    {
+      "method": "CISPO",
+      "success_rate": 0.1145833333333333,
+      "mean_reward": -0.5739583333333335,
+      "episodes": 192
+    },
+    {
+      "method": "GSPO",
+      "success_rate": 0.1927083333333333,
+      "mean_reward": 0.3562499999999998,
+      "episodes": 192
+    }
+  ],
+  "pilot_baseline": [
+    {
+      "policy": "model",
+      "success_rate": 0.1875,
+      "mean_reward": 0.29791666666666644,
+      "reward_std": 1.8109071234311678
+    },
+    {
+      "policy": "random",
+      "success_rate": 0.2916666666666667,
+      "mean_reward": 1.575,
+      "reward_std": 2.7844261193050426
+    }
+  ]
+}

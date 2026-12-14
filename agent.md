@@ -6,6 +6,14 @@
 
 项目名称为 **Agentic RL Stability Lab**，突出与环境进行多轮交互、通过动作完成任务的强化学习；GitHub 地址为 [yf2685-beep/agentic-rl-stability-lab](https://github.com/yf2685-beep/agentic-rl-stability-lab)。首页的 [ALFWorld 动图](course_project_grpo_clipping/demo/README.md)取自历史 4B CISPO-SM 冒烟测试的一条成功轨迹，用示意回放展示“找杯子 → 拿起 → 走到边桌 → 放下”；它不是正式 GSPO 或小模型实验的结果展示。
 
+## 2026-12-14 补充实验 · Sokoban
+
+[实验记录](course_project_grpo_clipping/sokoban/README.md) · [交接说明](course_project_grpo_clipping/sokoban/HANDOFF.md) · [原始 CSV](course_project_grpo_clipping/sokoban/results/)
+
+Qwen2.5-0.5B-Instruct 在 Colab T4 上使用 LoRA 和四动作策略，两种方法以相同初始化各训练 100 轮。独立测试集每个策略评估 192 局，初始模型成功 31 局（16.15%），CISPO-style 成功 22 局（11.46%），GSPO-style 成功 37 局（19.27%）。本次 GSPO-style 的开发集回撤较小，平均 reference KL 也更低（0.120429 对 0.477918）。
+
+正式训练按轨迹平均策略损失。CISPO 冒烟测试按动作平均，统计时需单独处理。只有一个训练种子，未验证崩溃机制。以下为此前的集群交接快照，ALFWorld 后续结果见[进度记录](course_project_grpo_clipping/docs/current_progress.md)。
+
 > GitHub 同步版（2026-12-11）：快速阅读 [当前进度](course_project_grpo_clipping/docs/current_progress.md)、[期中后规划](course_project_grpo_clipping/docs/post_midterm_plan.md) 和 [公开结果附录](course_project_grpo_clipping/post_midterm/README.md)。本次公开同步文档、验证曲线及汇总指标；原始集群日志、内部配置和节点快照保留在本地／集群，文中相关来源以存档路径标注。
 
 整理日期：**2026-12-11，Asia/Shanghai（北京时间）**。用于向队友同步本轮 ARLArena 研究、实验设置、作业进展、故障处理、分析结论和后续安排。

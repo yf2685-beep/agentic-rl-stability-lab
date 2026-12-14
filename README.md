@@ -32,7 +32,7 @@ The intended outcome is an evidence-based account of **when clipping helps a sma
 
 Our completed **0.5B GSM8K/LoRA pilot** did not show the expected wide-clipping collapse. Narrow sequence clipping activated substantially but did not show an accuracy advantage. That raised a question: was the task or update regime insufficient to reveal a stability benefit?
 
-We then moved to **multi-turn ALFWorld**, where an agent must complete a sequence of household actions. The current small-CISPO run instead developed very low success and repetitive actions. We now need to find tasks that provide enough successful experience to learn while leaving room for improvement.
+We then moved to **multi-turn ALFWorld**, where an agent must complete a sequence of household actions. The 0.5B CISPO run produced few successes and repeated the same actions. We tested the same model family on **Sokoban**, where the agent chooses among four moves. Both methods solved some puzzles, which let us track how success changed over training.
 
 “Earlier tasks were too easy” and “ALFWorld is too hard” are working explanations, not established causes. Initialization, rewards and update settings changed too. We will select tasks on separate calibration data before comparing methods.
 
@@ -53,8 +53,9 @@ The current experiments establish the starting evidence for this research path. 
 | **Small-model pilot** — Qwen2.5-0.5B + LoRA on GSM8K | Four 300-step runs; final per-answer accuracy **36.88%–39.69%**. | Clipping behavior differed, but the expected collapse and a clear sequence-clipping accuracy advantage were not observed. [Pilot report](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
 | **4B method comparison** — Qwen3-4B RFT on ALFWorld | Both completed 200 iterations. Final success was **46.88% CISPO** and **85.94% GSPO**. Maximum drawdown was **50.78** and **23.44 points**, respectively. | CISPO led early and declined late. GSPO recovered from its mid-run drawdown. [Analysis](course_project_grpo_clipping/post_midterm/4b_comparison/README.md) |
 | **Small-model diagnosis** — Qwen2.5-0.5B + CISPO on ALFWorld | Saved through iteration 132. Validation 125 had **0/128 successes** and **99.89% first-listed-action choices**. | Legal actions can become repetitive without accomplishing the task. The cause needs controlled diagnosis. [Progress and diagnosis](course_project_grpo_clipping/docs/current_progress.md) |
+| **Small-model Sokoban** — Qwen2.5-0.5B-Instruct + LoRA | After 100 iterations, held-out success was **11.46% for CISPO-style** and **19.27% for GSPO-style**, compared with **16.15% initially**. | CISPO-style reached a higher development peak. GSPO-style had a smaller drawdown and finished ahead on both splits in this single-seed run. [Experiment and curves](course_project_grpo_clipping/sokoban/README.md) |
 
-The 4B comparison was completed and archived by December 12, 2026, Asia/Shanghai. The small CISPO run was archived and stopped after iteration 132. The latest small-GSPO attempt failed before training. [Job status and history](course_project_grpo_clipping/docs/current_progress.md)
+The 4B comparison was completed and archived by December 12, 2026, Asia/Shanghai. The small ALFWorld CISPO run was archived and stopped after iteration 132. The latest small-GSPO attempt on ALFWorld failed before training. [Job status and history](course_project_grpo_clipping/docs/current_progress.md)
 
 <details>
 <summary><strong>View both 4B learning curves</strong></summary>
@@ -69,7 +70,7 @@ One training seed per method and 40 validation observations per run. [Metrics CS
 
 | Milestone | Deliverable |
 | --- | --- |
-| **Complete the small-model comparison** | Repair small-GSPO startup and retain incomplete runs and failures in the record. |
+| **Complete the small-model ALFWorld comparison** | Repair small-GSPO startup and retain incomplete runs and failures in the record. |
 | **Find tasks suited to the small model** | A fixed task selection with repeatable success signals, short-run learning and room to improve, chosen independently of which clipping method wins. |
 | **Measure the contribution of clipping** | Matched no-clipping controls and comparisons of clipping granularity or strength, with fixed training conditions and independent seeds. |
 | **Explain the outcomes** | Full learning curves, success rates, recovery and drawdown, behavior diagnostics and clearly scoped conclusions. |
@@ -82,7 +83,7 @@ Detailed task choices and new ablations have not been finalized. The existing fo
 | --- | --- |
 | See what the agent actually does | [ALFWorld task demo and transcript](course_project_grpo_clipping/demo/README.md) |
 | Understand the motivation and experimental decisions | [Post-midterm research plan](course_project_grpo_clipping/docs/post_midterm_plan.md) |
-| Review the available results | [ALFWorld results](course_project_grpo_clipping/post_midterm/README.md) and [GSM8K pilot report](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
+| Review the available results | [ALFWorld results](course_project_grpo_clipping/post_midterm/README.md) · [Sokoban results](course_project_grpo_clipping/sokoban/README.md) · [GSM8K pilot report](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
 | Run the historical GSM8K pilot | [Setup and commands](course_project_grpo_clipping/docs/gsm8k_pilot.md#reproducing-the-pilot) |
 | Find our code, configs and figures | [Project directory](course_project_grpo_clipping/README.md) |
 | Take over an experiment | [Current progress](course_project_grpo_clipping/docs/current_progress.md), then [agent.md](agent.md) for the full handoff |
@@ -91,12 +92,12 @@ Our project code and public results live in **[course_project_grpo_clipping/](co
 
 ## How to interpret the results
 
-- The main CISPO/GSPO comparison is incomplete, with one training seed per configuration so far. We have not established a generally more stable method.
+- The 0.5B ALFWorld comparison remains incomplete. The separate Sokoban experiment uses constrained actions and one training seed. Without an unclipped control, the results cannot isolate the effect of clipping.
 - Official CISPO and GSPO differ in effective loss aggregation as well as clipping. They are a comparison of complete methods; isolating clipping requires separate controls.
 - The 4B model is Qwen3 with ALFWorld RFT initialization; the 0.5B model is Qwen2.5 Instruct. Cross-setting differences do not isolate model size or task difficulty.
 - The GSM8K pilot has no no-clipping control, and its wider token clipping is not official CISPO. ALFWorld evaluates task success on valid_seen; GSM8K reports per-answer accuracy, not pass@8.
 
-Public material includes the GSM8K code/configs/logs and ALFWorld aggregate results and figures. Raw cluster records, full ALFWorld run configurations and checkpoints remain in the local/cluster archive. The public ALFWorld material supports review; it is not a complete training distribution.
+Public material includes the GSM8K code, configs and logs, ALFWorld aggregate results and figures, and the Sokoban notebook, settings, CSVs and figures. Raw cluster records, full ALFWorld run configurations and checkpoints remain in the local/cluster archive. The public ALFWorld material supports review; it is not a complete training distribution.
 
 ## Team and upstream work
 

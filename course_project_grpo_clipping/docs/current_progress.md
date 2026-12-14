@@ -1,8 +1,10 @@
-# 当前研究进度：GSM8K pilot → ALFWorld 正式方法比较
+# 当前研究进度：GSM8K、ALFWorld 与 Sokoban
 
 [项目介绍](../../README.zh-CN.md) · [文档导航](README.md) · [研究规划](post_midterm_plan.md) · [结果页](../post_midterm/README.md)
 
-更新日期：**2026-12-12（北京时间）**。4B CISPO 于 23:20 完成，最终归档通过核验。小模型 CISPO 于 12 月 11 日 17:41 在归档后取消。
+**2026-12-14 更新**　[0.5B Sokoban 实验](../sokoban/README.md)已完成。下方集群作业表仅涉及 ALFWorld。
+
+ALFWorld 的 4B CISPO 于 2026-12-12 23:20（北京时间）完成，最终归档通过核验。小模型 CISPO 于 12 月 11 日 17:41 在归档后取消。
 
 详细背景与交接见仓库根目录 [agent.md](../../agent.md)，接下来的任务见[期中后规划](post_midterm_plan.md)，曲线与汇总指标见[公开结果附录](../post_midterm/README.md)。
 
@@ -18,6 +20,18 @@
 | 0.5B GSPO retry3 | **26279971** | FAILED / 1:0 | 12/11 16:28:43–16:31:29；训练前探针的 Unix socket 路径过长 |
 
 4B CISPO 最终低于 GSPO 39.06 个百分点。两组后期曲线、回撤和诊断指标见[完整 4B 对照](../post_midterm/4b_comparison/README.md)。
+
+### Sokoban 小模型补充实验
+
+在 Colab T4 上用 Qwen2.5-0.5B-Instruct 和 LoRA 训练两种策略，各 100 轮。每步只能选择上下左右。开发集使用 24 个地图种子，测试集另用 48 个种子，各采样 4 次。
+
+| 策略 | 开发集峰值 | 开发集最终成功率 | 测试集成功次数 | 测试集成功率 |
+| --- | ---: | ---: | ---: | ---: |
+| 初始模型 | — | 14.58% | 31/192 | 16.15% |
+| CISPO-style | 30.21%（第 10 轮） | 12.50% | 22/192 | 11.46% |
+| GSPO-style | 25.00%（第 70 轮） | 21.88% | 37/192 | 19.27% |
+
+GSPO-style 的开发集最大回撤为 9.38 个百分点，低于 CISPO-style 的 17.71 个百分点。两者各用一个训练种子，缺少无裁剪对照和序列遮蔽实验，无法单独归因于裁剪或确认崩溃机制。[训练曲线](../sokoban/figures/success_rate.png) · [测试数据](../sokoban/results/final_test_results.csv) · [统计汇总](../sokoban/results_summary.json)
 
 ## 2. 期中之后，研究设计发生了什么变化
 

@@ -53,6 +53,7 @@ flowchart LR
 | **4B 方法对照**：Qwen3-4B RFT，ALFWorld | 两组都完成 200 步。CISPO 与 GSPO 最终成功率分别为 **46.88%**、**85.94%**，最大回撤分别为 **50.78**、**23.44 个百分点**。 | CISPO 早期领先、后期退化，GSPO 中期回撤后恢复。[结果分析](course_project_grpo_clipping/post_midterm/4b_comparison/README.md) |
 | **小模型行为诊断**：Qwen2.5-0.5B＋CISPO，ALFWorld | 已归档至第 132 步。第 125 步验证 **0/128 成功**，**99.89%** 的动作选择候选列表第一项。 | 合法动作可以退化成无进展的重复，具体诱因仍需受控诊断。[进度与诊断](course_project_grpo_clipping/docs/current_progress.md) |
 | **小模型推箱子实验**，Qwen2.5-0.5B-Instruct＋LoRA | 各训练 100 轮后，独立测试集成功率为 **CISPO-style 11.46%**、**GSPO-style 19.27%**，初始模型为 **16.15%**。 | 本次单种子实验中，CISPO-style 的开发集峰值更高，GSPO-style 的最大回撤更小，且在开发集和测试集上的最终成功率均更高。[实验与曲线](course_project_grpo_clipping/sokoban/README.md) |
+| **推箱子监督微调（SFT）** | 随机策略测试成功率为 **18.23%**。用 BFS 解题示范训练 1 个 epoch 后达到 **69.27%**，训练 3 个 epoch 后达到 **89.58%**。 | 两组强化学习都从第 1 个 epoch 出发。CISPO-style 和 GSPO-style 分别成功 **140/192** 和 **143/192**，开发集最大回撤分别为 **12.50** 和 **6.25** 个百分点。[八组结果和图表](course_project_grpo_clipping/sokoban/sft/README.md) |
 
 两组 4B 对照已于 2026-12-12 完成并归档（北京时间）。ALFWorld 小模型 CISPO 在第 132 步后归档并停止，小 GSPO 最近一次尝试在训练前失败。[运行进度与故障沿革](course_project_grpo_clipping/docs/current_progress.md)
 
@@ -82,7 +83,7 @@ flowchart LR
 |---|---|
 | Agent 实际在执行什么任务 | [ALFWorld 动图与动作记录](course_project_grpo_clipping/demo/README.md) |
 | 研究动机、实验选择与后续目标 | [期中后研究规划](course_project_grpo_clipping/docs/post_midterm_plan.md) |
-| 已有结果及对应数据 | [ALFWorld 结果](course_project_grpo_clipping/post_midterm/README.md) · [Sokoban 结果](course_project_grpo_clipping/sokoban/README.md) · [GSM8K pilot 报告](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
+| 已有结果及对应数据 | [ALFWorld 结果](course_project_grpo_clipping/post_midterm/README.md) · [推箱子原实验](course_project_grpo_clipping/sokoban/README.md) · [SFT 扩展实验](course_project_grpo_clipping/sokoban/sft/README.md) · [GSM8K pilot 报告](course_project_grpo_clipping/docs/gsm8k_pilot.md) |
 | 怎样运行历史 GSM8K pilot | [环境与复现命令](course_project_grpo_clipping/docs/gsm8k_pilot.md#reproducing-the-pilot) |
 | 自己实现的代码、配置和图表在哪 | [项目目录说明](course_project_grpo_clipping/README.md) |
 | 如何接手实验、避免重复工作 | 先看[当前进度](course_project_grpo_clipping/docs/current_progress.md)，再读 [agent.md](agent.md) |
@@ -96,7 +97,7 @@ flowchart LR
 - 4B 是 Qwen3、ALFWorld RFT 初始化，0.5B 是 Qwen2.5 Instruct；现有差异不能单独归因于参数量或任务难度。
 - GSM8K pilot 缺少无 clipping 对照，token_wide 也不等于官方 CISPO。GSM8K 报告逐回答正确率，而非 pass@8；ALFWorld 报告 valid_seen 的任务成功率。
 
-公开材料包括 GSM8K 代码、配置和日志、ALFWorld 汇总结果和图表，以及 Sokoban 笔记本、配置、CSV 和图表。原始集群记录、ALFWorld 完整运行配置及 checkpoint 保留在本地／集群；公开 ALFWorld 材料支持结果审阅，尚不是完整训练发布包。
+公开材料包括 GSM8K 代码、配置和日志、ALFWorld 汇总结果和图表，以及 Sokoban 笔记本、脚本、配置、CSV 和图表。原始集群记录、ALFWorld 完整运行配置及 checkpoint 保留在本地／集群；公开 ALFWorld 材料支持结果审阅，尚不是完整训练发布包。
 
 ## 团队与上游工作
 

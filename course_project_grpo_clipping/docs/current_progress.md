@@ -2,7 +2,7 @@
 
 [项目介绍](../../README.zh-CN.md) · [文档导航](README.md) · [研究规划](post_midterm_plan.md) · [结果页](../post_midterm/README.md)
 
-**2026-12-14 更新**　[0.5B Sokoban 实验](../sokoban/README.md)已完成。下方集群作业表仅涉及 ALFWorld。
+**2026-12-16 更新**　0.5B Sokoban 已完成[原实验](../sokoban/README.md)和[监督微调扩展实验](../sokoban/sft/README.md)。下方集群作业表仅涉及 ALFWorld。
 
 ALFWorld 的 4B CISPO 于 2026-12-12 23:20（北京时间）完成，最终归档通过核验。小模型 CISPO 于 12 月 11 日 17:41 在归档后取消。
 
@@ -27,11 +27,22 @@ ALFWorld 的 4B CISPO 于 2026-12-12 23:20（北京时间）完成，最终归�
 
 | 策略 | 开发集峰值 | 开发集最终成功率 | 测试集成功次数 | 测试集成功率 |
 | --- | ---: | ---: | ---: | ---: |
+| 随机策略 | — | 29.17% | 35/192 | 18.23% |
 | 初始模型 | — | 14.58% | 31/192 | 16.15% |
 | CISPO-style | 30.21%（第 10 轮） | 12.50% | 22/192 | 11.46% |
 | GSPO-style | 25.00%（第 70 轮） | 21.88% | 37/192 | 19.27% |
+| SFT 第 1 个 epoch | — | 72.92% | 133/192 | 69.27% |
+| SFT 第 3 个 epoch | — | 94.79% | 172/192 | **89.58%** |
+| SFT + CISPO-style | 84.38%（第 80 轮） | 71.88% | 140/192 | 72.92% |
+| SFT + GSPO-style | 85.42%（第 60 轮） | 82.29% | 143/192 | 74.48% |
 
-GSPO-style 的开发集最大回撤为 9.38 个百分点，低于 CISPO-style 的 17.71 个百分点。两者各用一个训练种子，缺少无裁剪对照和序列遮蔽实验，无法单独归因于裁剪或确认崩溃机制。[训练曲线](../sokoban/figures/success_rate.png) · [测试数据](../sokoban/results/final_test_results.csv) · [统计汇总](../sokoban/results_summary.json)
+**监督微调带来的提升最大。** 用 BFS 生成 1,000 条成功示范，拆成 4,181 个状态与动作样本。训练 1 个 epoch 后，测试成功率从 16.15% 升至 69.27%。继续监督训练到第 3 个 epoch 的测试成功率最高。两种训练路线使用的预算不同。
+
+**两组 RL 均从第 1 个 epoch 出发。** 相比共同起点，CISPO-style 在测试集多成功 7 局，GSPO-style 多成功 10 局。两者只相差 3 局（1.56 个百分点）。开发集最大回撤分别为 12.50 和 6.25 个百分点，GSPO-style 的平均参考 KL 和梯度范数也更低。本次观察到的稳定性差异比最终测试成功率差异更明显。
+
+[八组测试结果](../sokoban/sft/data/all_experiment_results.csv) · [开发集曲线](../sokoban/sft/figures/development.png) · [稳定性指标](../sokoban/sft/data/stability_summary.csv) · [复现步骤](../sokoban/sft/README.md)
+
+**未使用 SFT 的原实验。** GSPO-style 的开发集最大回撤为 9.38 个百分点，低于 CISPO-style 的 17.71 个百分点。两者各用一个训练种子，缺少无裁剪对照和序列遮蔽实验，无法单独归因于裁剪或确认崩溃机制。[训练曲线](../sokoban/figures/success_rate.png) · [测试数据](../sokoban/results/final_test_results.csv) · [统计汇总](../sokoban/results_summary.json)
 
 ## 2. 期中之后，研究设计发生了什么变化
 

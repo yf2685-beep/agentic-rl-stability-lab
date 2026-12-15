@@ -1,4 +1,14 @@
-# Sokoban experiment handoff (14 Dec 2026)
+# Sokoban experiment handoff
+
+## 16 Dec 2026 · SFT extension for the report
+
+[Full analysis](sft/README.md) · [Test table](sft/data/all_experiment_results.csv) · [Stability metrics](sft/data/stability_summary.csv) · [PNG and PDF figures](sft/figures/)
+
+The largest improvement came from supervised demonstrations. Test success increased from 16.15% initially to 69.27% after one epoch, then 89.58% after three. The uniform random baseline reached 18.23%.
+
+Both RL runs started from **epoch 1**. After 100 iterations, CISPO-style and GSPO-style solved 140 and 143 of 192 test episodes, respectively. Their maximum development drawdowns were 12.50 and 6.25 percentage points. GSPO-style showed less drift in this run. The three-win gap and single training seed warrant caution. Use the development curve to discuss stability and the held-out table to discuss performance.
+
+## 14 Dec 2026 · Original study without SFT
 
 ## Shared project
 

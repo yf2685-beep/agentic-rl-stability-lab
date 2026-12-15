@@ -1,6 +1,10 @@
 # Small-model Sokoban clipping study
 
-**Status:** completed, 14 December 2026. A complementary small-model experiment for the ARLArena course project ([paper](https://arxiv.org/abs/2602.21534)).
+**16 December 2026 update** — See the [SFT study](sft/README.md) for the random baseline, BFS demonstrations, both RL continuations and [all eight held-out scores](sft/data/all_experiment_results.csv). The highest test success was 89.58% after three supervised epochs. Both RL continuations began at epoch 1.
+
+## Original experiment without SFT
+
+Completed 14 December 2026. A complementary small-model experiment for the ARLArena course project ([paper](https://arxiv.org/abs/2602.21534)).
 
 ## Motivation
 

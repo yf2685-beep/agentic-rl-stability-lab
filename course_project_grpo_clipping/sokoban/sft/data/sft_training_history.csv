@@ -1,0 +1,4 @@
+epoch,train_loss,train_accuracy,dev_success_count,dev_episodes,dev_success_rate,dev_mean_reward,seconds
+1,1.0998,0.4862,70,96,0.7291666666666666,7.1219,159.3
+2,0.4776,0.8450,84,96,0.875,8.9958,161.2
+3,0.3902,0.8945,91,96,0.9479166666666666,9.9448,158.8

@@ -6,6 +6,14 @@
 
 项目名称为 **Agentic RL Stability Lab**，突出与环境进行多轮交互、通过动作完成任务的强化学习；GitHub 地址为 [yf2685-beep/agentic-rl-stability-lab](https://github.com/yf2685-beep/agentic-rl-stability-lab)。首页的 [ALFWorld 动图](course_project_grpo_clipping/demo/README.md)取自历史 4B CISPO-SM 冒烟测试的一条成功轨迹，用示意回放展示“找杯子 → 拿起 → 走到边桌 → 放下”；它不是正式 GSPO 或小模型实验的结果展示。
 
+## 2026-12-16 · Sokoban 监督微调与强化学习
+
+[八组对照与复现步骤](course_project_grpo_clipping/sokoban/sft/README.md) · [测试汇总](course_project_grpo_clipping/sokoban/sft/data/all_experiment_results.csv) · [报告用图](course_project_grpo_clipping/sokoban/sft/figures/)
+
+- 小模型经过 1 个 epoch 的监督微调，测试成功率从 16.15% 提升到 69.27%。继续监督训练到第 3 个 epoch 得到本次最高成绩 89.58%。随机策略为 18.23%。
+- 两组 RL 都从第 1 个 epoch 开始，各训练 100 轮。CISPO-style 和 GSPO-style 分别成功 140 和 143 局。按 48 个地图种子各自的 4 次尝试统计，GSPO-style 在 6 个种子上赢得更多，35 个持平，7 个更少。
+- 开发集最大回撤分别为 12.50 和 6.25 个百分点。只跑了一个训练种子，报告可以描述本次稳定性差异，缺少支持普遍性或因果结论的证据。下方保留未做 SFT 的原实验记录。
+
 ## 2026-12-14 补充实验 · Sokoban
 
 [实验记录](course_project_grpo_clipping/sokoban/README.md) · [交接说明](course_project_grpo_clipping/sokoban/HANDOFF.md) · [原始 CSV](course_project_grpo_clipping/sokoban/results/)

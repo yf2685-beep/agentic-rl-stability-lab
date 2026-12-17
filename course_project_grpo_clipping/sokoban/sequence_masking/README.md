@@ -2,6 +2,8 @@
 
 [Reported metrics](reported_summary.csv) · [Figure PDF](comparison.pdf) · [Colab notebook](Sokoban_CISPO_SM_v2.ipynb) · [中文摘要](../../docs/current_progress.md#sokoban-序列遮蔽对照)
 
+For the separate Instruct-initialized Torch comparison, see [the three-seed results and paired test](torch_multiseed.md).
+
 **CISPO-SM solved 165 of 192 test episodes, six more than CISPO (+3.125 percentage points).** Both policies reached the same peak development success of 87.50% at iteration 70. The masked run finished two development wins ahead and had a 1.04 percentage point smaller maximum drawdown.
 
 ![Test wins and maximum development drawdown for the paired masking experiment](comparison.png)

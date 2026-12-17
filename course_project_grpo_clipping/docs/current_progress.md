@@ -1,5 +1,7 @@
 # 当前研究进度：GSM8K、ALFWorld 与 Sokoban
 
+**12 月 17 日更新。** 0.5B Sokoban 的 Torch masking 对照已完成三个配对训练 seed。加遮蔽后的独立测试成功率平均提高 3.30 个百分点，双侧配对 t-test 的 p = 0.452，95% 置信区间为 −12.03 至 +18.63 个百分点。seed 42 的收益未在另两个 seed 上重现。[逐 seed 结果与统计输出](../sokoban/sequence_masking/torch_multiseed.md)
+
 [项目介绍](../../README.zh-CN.md) · [文档导航](README.md) · [研究规划](post_midterm_plan.md) · [结果页](../post_midterm/README.md)
 
 **2026-12-17 更新**　0.5B Sokoban 已完成[原实验](../sokoban/README.md)、[监督微调扩展实验](../sokoban/sft/README.md)和[序列遮蔽对照](../sokoban/sequence_masking/README.md)。下方集群作业表仅涉及 ALFWorld。

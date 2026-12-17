@@ -1,0 +1,39 @@
+{
+  "endpoint": "Final held-out success after 100 iterations",
+  "test": "two-sided paired t-test across training seeds",
+  "alpha": 0.05,
+  "pairs": [
+    {
+      "seed": 42,
+      "cispo_successes": 22,
+      "cispo_masked_successes": 42,
+      "difference_pp": 10.416666666666666
+    },
+    {
+      "seed": 43,
+      "cispo_successes": 40,
+      "cispo_masked_successes": 40,
+      "difference_pp": 0.0
+    },
+    {
+      "seed": 44,
+      "cispo_successes": 28,
+      "cispo_masked_successes": 27,
+      "difference_pp": -0.5208333333333334
+    }
+  ],
+  "initial_successes": 30,
+  "episodes_per_run": 192,
+  "control_mean_pct": 15.625,
+  "masking_mean_pct": 18.92361111111111,
+  "mean_difference_pp": 3.2986111111111107,
+  "sd_difference_pp": 6.169915154137799,
+  "df": 2,
+  "t": 0.9260033397743007,
+  "p_value": 0.4522015648803527,
+  "confidence_interval_pp": [
+    -12.028307801392508,
+    18.62553002361473
+  ],
+  "significant": false
+}

@@ -1,5 +1,7 @@
 # Small-model Sokoban clipping study
 
+**17 December 2026 update** — A [separate sequence masking experiment](sequence_masking/README.md) compared CISPO and CISPO-SM from the same first-epoch SFT checkpoint. The masked policy solved 165 of 192 test episodes and the control solved 159.
+
 **16 December 2026 update** — See the [SFT study](sft/README.md) for the random baseline, BFS demonstrations, both RL continuations and [all eight held-out scores](sft/data/all_experiment_results.csv). The highest test success was 89.58% after three supervised epochs. Both RL continuations began at epoch 1.
 
 ## Original experiment without SFT

@@ -2,7 +2,7 @@
 
 [项目介绍](../../README.zh-CN.md) · [文档导航](README.md) · [研究规划](post_midterm_plan.md) · [结果页](../post_midterm/README.md)
 
-**2026-12-16 更新**　0.5B Sokoban 已完成[原实验](../sokoban/README.md)和[监督微调扩展实验](../sokoban/sft/README.md)。下方集群作业表仅涉及 ALFWorld。
+**2026-12-17 更新**　0.5B Sokoban 已完成[原实验](../sokoban/README.md)、[监督微调扩展实验](../sokoban/sft/README.md)和[序列遮蔽对照](../sokoban/sequence_masking/README.md)。下方集群作业表仅涉及 ALFWorld。
 
 ALFWorld 的 4B CISPO 于 2026-12-12 23:20（北京时间）完成，最终归档通过核验。小模型 CISPO 于 12 月 11 日 17:41 在归档后取消。
 
@@ -43,6 +43,22 @@ ALFWorld 的 4B CISPO 于 2026-12-12 23:20（北京时间）完成，最终归�
 [八组测试结果](../sokoban/sft/data/all_experiment_results.csv) · [开发集曲线](../sokoban/sft/figures/development.png) · [稳定性指标](../sokoban/sft/data/stability_summary.csv) · [复现步骤](../sokoban/sft/README.md)
 
 **未使用 SFT 的原实验。** GSPO-style 的开发集最大回撤为 9.38 个百分点，低于 CISPO-style 的 17.71 个百分点。两者各用一个训练种子，缺少无裁剪对照和序列遮蔽实验，无法单独归因于裁剪或确认崩溃机制。[训练曲线](../sokoban/figures/success_rate.png) · [测试数据](../sokoban/results/final_test_results.csv) · [统计汇总](../sokoban/results_summary.json)
+
+### Sokoban 序列遮蔽对照
+
+这次单独复跑，两组从同一份 SFT 第 1 轮权重出发，起点为测试集 131/192（68.23%）。两组保留相同的 CISPO 裁剪设置，各训练 100 轮。CISPO-SM 对负优势且平均对数概率变化低于 −0.003 的轨迹，将其策略梯度贡献置零，保留 KL 正则项。
+
+| 指标 | CISPO | CISPO-SM |
+| --- | ---: | ---: |
+| 测试集成功率 | 159/192（82.81%） | 165/192（85.94%） |
+| 开发集峰值 | 87.50%（第 70 轮） | 87.50%（第 70 轮） |
+| 开发集最终成功率 | 84.38% | 86.46% |
+| 开发集最大回撤 | 10.42 个百分点 | 9.38 个百分点 |
+| 实际遮蔽次数 | 0/6,400 | 548/6,400 |
+
+本次遮蔽组多成功 6 局，测试成功率提高 3.125 个百分点。平均 off-policy KL 和梯度范数更低，参考 KL 更高。每批轨迹用于 4 次更新，同一轨迹可能多次触发遮蔽。单个训练种子的结果尚不足以确认遮蔽的普遍效果或训练崩溃机制。
+
+[汇总数据](../sokoban/sequence_masking/reported_summary.csv) · [报告用图](../sokoban/sequence_masking/comparison.pdf) · [实验设置与数据来源](../sokoban/sequence_masking/README.md)
 
 ## 2. 期中之后，研究设计发生了什么变化
 

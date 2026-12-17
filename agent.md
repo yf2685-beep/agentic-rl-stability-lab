@@ -6,6 +6,12 @@
 
 项目名称为 **Agentic RL Stability Lab**，突出与环境进行多轮交互、通过动作完成任务的强化学习；GitHub 地址为 [yf2685-beep/agentic-rl-stability-lab](https://github.com/yf2685-beep/agentic-rl-stability-lab)。首页的 [ALFWorld 动图](course_project_grpo_clipping/demo/README.md)取自历史 4B CISPO-SM 冒烟测试的一条成功轨迹，用示意回放展示“找杯子 → 拿起 → 走到边桌 → 放下”；它不是正式 GSPO 或小模型实验的结果展示。
 
+## 2026-12-17 · Sokoban 序列遮蔽对照
+
+[结果与设置](course_project_grpo_clipping/sokoban/sequence_masking/README.md) · [汇总表](course_project_grpo_clipping/sokoban/sequence_masking/reported_summary.csv) · [图表](course_project_grpo_clipping/sokoban/sequence_masking/comparison.pdf)
+
+本次共享起点成功 131/192 局，CISPO 为 159/192，CISPO-SM 为 165/192。报告采用本次配对差值 +3.125 个百分点。上一组 SFT 实验的起点和 CISPO 对照另列。组间均保留裁剪，只切换序列遮蔽开关。
+
 ## 2026-12-16 · Sokoban 监督微调与强化学习
 
 [八组对照与复现步骤](course_project_grpo_clipping/sokoban/sft/README.md) · [测试汇总](course_project_grpo_clipping/sokoban/sft/data/all_experiment_results.csv) · [报告用图](course_project_grpo_clipping/sokoban/sft/figures/)

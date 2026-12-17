@@ -10,6 +10,7 @@ This directory contains our course-project implementation, results and research 
 | **ALFWorld study — in progress** | Do official CISPO/GSPO show the reported stability patterns at 4B, and what happens in the 0.5B setting? | [Public results](post_midterm/README.md) · [Current progress](docs/current_progress.md) |
 | **Sokoban — completed** | How do action and trajectory weighting compare on small puzzles with a four-action policy? | [Notebook, results and limitations](sokoban/README.md) |
 | **Sokoban with SFT — completed** | How does learning from BFS solutions affect the starting policy and subsequent RL stability? | [Eight policies, training logs and figures](sokoban/sft/README.md) |
+| **Sokoban sequence masking — completed** | What changes when we mask selected negative-advantage trajectories during CISPO training? | [Paired results, figure and notebook](sokoban/sequence_masking/README.md) |
 | **Task calibration and clipping ablations — planned** | Which tasks are learnable for the small model, and when does clipping help? | [Research plan](docs/post_midterm_plan.md) |
 
 ## Code and saved experiments

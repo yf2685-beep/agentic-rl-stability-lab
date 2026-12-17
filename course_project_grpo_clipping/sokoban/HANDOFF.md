@@ -1,5 +1,11 @@
 # Sokoban experiment handoff
 
+## 17 Dec 2026 · Sequence masking
+
+[Report figure](sequence_masking/comparison.pdf) · [Reported scores](sequence_masking/reported_summary.csv) · [Protocol](sequence_masking/README.md)
+
+Use this pair together. Test wins were 131 for the shared epoch 1 checkpoint, 159 for CISPO and 165 for CISPO-SM out of 192. The six-win gain is relative to this run’s control. Both methods retained clipping. The 548 masks count update-level decisions across 6,400 checks. The masked run had lower off-policy KL and gradient norm but higher reference KL. The single-seed result leaves the general effect uncertain.
+
 ## 16 Dec 2026 · SFT extension for the report
 
 [Full analysis](sft/README.md) · [Test table](sft/data/all_experiment_results.csv) · [Stability metrics](sft/data/stability_summary.csv) · [PNG and PDF figures](sft/figures/)

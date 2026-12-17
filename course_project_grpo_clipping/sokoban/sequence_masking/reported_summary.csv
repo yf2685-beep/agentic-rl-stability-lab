@@ -1,0 +1,4 @@
+method,success_rate,mean_reward,episodes,success_count,dev_initial,dev_peak,peak_iteration,dev_final,max_drawdown_pp,mean_reference_kl,mean_off_policy_kl,mean_gradient_norm,candidate_count,masked_count,mask_rate
+SFT Epoch 1,0.682292,6.447917,192,131,,,,,,,,,,,
+CISPO,0.828125,8.418229,192,159,0.781250,0.875,70,0.843750,10.416667,0.262135,0.005023,3.498068,498,0,0.000000
+CISPO-SM,0.859375,8.783333,192,165,0.781250,0.875,70,0.864583,9.375000,0.282005,0.002021,1.990497,548,548,0.085625

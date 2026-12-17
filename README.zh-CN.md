@@ -54,6 +54,7 @@ flowchart LR
 | **小模型行为诊断**：Qwen2.5-0.5B＋CISPO，ALFWorld | 已归档至第 132 步。第 125 步验证 **0/128 成功**，**99.89%** 的动作选择候选列表第一项。 | 合法动作可以退化成无进展的重复，具体诱因仍需受控诊断。[进度与诊断](course_project_grpo_clipping/docs/current_progress.md) |
 | **小模型推箱子实验**，Qwen2.5-0.5B-Instruct＋LoRA | 各训练 100 轮后，独立测试集成功率为 **CISPO-style 11.46%**、**GSPO-style 19.27%**，初始模型为 **16.15%**。 | 本次单种子实验中，CISPO-style 的开发集峰值更高，GSPO-style 的最大回撤更小，且在开发集和测试集上的最终成功率均更高。[实验与曲线](course_project_grpo_clipping/sokoban/README.md) |
 | **推箱子监督微调（SFT）** | 随机策略测试成功率为 **18.23%**。用 BFS 解题示范训练 1 个 epoch 后达到 **69.27%**，训练 3 个 epoch 后达到 **89.58%**。 | 两组强化学习都从第 1 个 epoch 出发。CISPO-style 和 GSPO-style 分别成功 **140/192** 和 **143/192**，开发集最大回撤分别为 **12.50** 和 **6.25** 个百分点。[八组结果和图表](course_project_grpo_clipping/sokoban/sft/README.md) |
+| **推箱子序列遮蔽对照** | 在独立复跑中，两组均从同一个 SFT 第 1 轮检查点出发。测试集上，**CISPO 成功 159/192 局，CISPO-SM 成功 165/192 局**。 | 本次开启遮蔽后多成功 6 局（+3.125 个百分点），开发集最大回撤从 10.42 降至 9.38 个百分点。[实验与图表](course_project_grpo_clipping/sokoban/sequence_masking/README.md) |
 
 两组 4B 对照已于 2026-12-12 完成并归档（北京时间）。ALFWorld 小模型 CISPO 在第 132 步后归档并停止，小 GSPO 最近一次尝试在训练前失败。[运行进度与故障沿革](course_project_grpo_clipping/docs/current_progress.md)
 
